@@ -1,642 +1,292 @@
-export const plan = {
-  "start": "2026-12-28",
-  "vma": 15,
-  "weeks": [
-    {
-      "week": 1,
-      "phase": "Apprentissage",
-      "goal": "Repérer les variantes faciles. Noter le premier bilan.",
-      "sessions": [
-        {
-          "day": 0,
-          "name": "Renfo A",
-          "detail": "1 × 8 répétitions pour les exercices 1 à 3. 1 × 15 s pour 4 et 5. Cou 1 × 5 s par sens. Bilan sur la première série. Mains A.",
-          "minutes": 25
-        },
-        {
-          "day": 1,
-          "name": "Footing",
-          "detail": "40 min E, en conversation. Bilan sur 20 min au même rythme après 10 min faciles.",
-          "minutes": 40
-        },
-        {
-          "day": 2,
-          "name": "Cardio",
-          "detail": "35 min E, sans accélérer.",
-          "minutes": 35
-        },
-        {
-          "day": 4,
-          "name": "Renfo B",
-          "detail": "1 × 8 répétitions pour les exercices 1 à 3. 1 × 15 s pour 4 et 5. Cou 1 × 5 s par sens. Mains B. Bilan sur la première série.",
-          "minutes": 25
-        },
-        {
-          "day": 6,
-          "name": "Endurance",
-          "detail": "55 min E à allure régulière. Rester facile dans les côtes.",
-          "minutes": 55
-        }
-      ],
-      "nset": 1,
-      "reps": 8,
-      "sec": 15,
-      "nneck": 1,
-      "neck": 5,
-      "circuit": 0,
-      "test": true
-    },
-    {
-      "week": 2,
-      "phase": "Apprentissage",
-      "goal": "Garder au moins 3 répétitions en réserve par série.",
-      "sessions": [
-        {
-          "day": 0,
-          "name": "Renfo A",
-          "detail": "2 × 8 répétitions pour les exercices 1 à 3. 2 × 15 s pour 4 et 5. Cou 1 × 5 s par sens. Mains A.",
-          "minutes": 35
-        },
-        {
-          "day": 1,
-          "name": "Footing",
-          "detail": "40 min E, en conversation.",
-          "minutes": 40
-        },
-        {
-          "day": 2,
-          "name": "Cardio",
-          "detail": "12 min E + 3 × 4 min T, 2 min E entre les blocs + 10 min E.",
-          "minutes": 38
-        },
-        {
-          "day": 4,
-          "name": "Renfo B",
-          "detail": "2 × 8 répétitions pour les exercices 1 à 3. 2 × 15 s pour 4 et 5. Cou 1 × 5 s par sens. Mains B.",
-          "minutes": 35
-        },
-        {
-          "day": 6,
-          "name": "Endurance",
-          "detail": "55 min E à allure régulière. Rester facile dans les côtes.",
-          "minutes": 55
-        }
-      ],
-      "nset": 2,
-      "reps": 8,
-      "sec": 15,
-      "nneck": 1,
-      "neck": 5,
-      "circuit": 0,
-      "test": false
-    },
-    {
-      "week": 3,
-      "phase": "Apprentissage",
-      "goal": "Répéter les mouvements sans changer de posture.",
-      "sessions": [
-        {
-          "day": 0,
-          "name": "Renfo A",
-          "detail": "2 × 9 répétitions pour les exercices 1 à 3. 2 × 20 s pour 4 et 5. Cou 1 × 6 s par sens. Mains A.",
-          "minutes": 35
-        },
-        {
-          "day": 1,
-          "name": "Footing",
-          "detail": "45 min E, en conversation.",
-          "minutes": 45
-        },
-        {
-          "day": 2,
-          "name": "Cardio",
-          "detail": "12 min E + 3 × 5 min T, 2 min E entre les blocs + 10 min E.",
-          "minutes": 41
-        },
-        {
-          "day": 4,
-          "name": "Renfo B",
-          "detail": "2 × 9 répétitions pour les exercices 1 à 3. 2 × 20 s pour 4 et 5. Cou 1 × 6 s par sens. Mains B.",
-          "minutes": 35
-        },
-        {
-          "day": 6,
-          "name": "Endurance",
-          "detail": "60 min E à allure régulière. Rester facile dans les côtes.",
-          "minutes": 60
-        }
-      ],
-      "nset": 2,
-      "reps": 9,
-      "sec": 20,
-      "nneck": 1,
-      "neck": 6,
-      "circuit": 0,
-      "test": false
-    },
-    {
-      "week": 4,
-      "phase": "Bilan 1",
-      "goal": "Comparer les gestes et le souffle avec la première semaine.",
-      "sessions": [
-        {
-          "day": 0,
-          "name": "Renfo A",
-          "detail": "1 × 8 répétitions pour les exercices 1 à 3. 1 × 15 s pour 4 et 5. Cou 1 × 5 s par sens. Bilan sur la première série. Mains A.",
-          "minutes": 25
-        },
-        {
-          "day": 1,
-          "name": "Footing",
-          "detail": "35 min E, en conversation. Bilan sur 20 min au même rythme après 10 min faciles.",
-          "minutes": 35
-        },
-        {
-          "day": 2,
-          "name": "Cardio",
-          "detail": "30 min E. Contrôler le test de parole.",
-          "minutes": 30
-        },
-        {
-          "day": 4,
-          "name": "Renfo B",
-          "detail": "1 × 8 répétitions pour les exercices 1 à 3. 1 × 15 s pour 4 et 5. Cou 1 × 5 s par sens. Mains B. Bilan sur la première série.",
-          "minutes": 25
-        },
-        {
-          "day": 6,
-          "name": "Endurance",
-          "detail": "45 min E à allure régulière. Rester facile dans les côtes.",
-          "minutes": 45
-        }
-      ],
-      "nset": 1,
-      "reps": 8,
-      "sec": 15,
-      "nneck": 1,
-      "neck": 5,
-      "circuit": 0,
-      "test": true
-    },
-    {
-      "week": 5,
-      "phase": "Force utile",
-      "goal": "Reprendre les séries et répétitions de S3, sans changer de charge.",
-      "sessions": [
-        {
-          "day": 0,
-          "name": "Renfo A",
-          "detail": "2 × 9 répétitions pour les exercices 1 à 3. 2 × 20 s pour 4 et 5. Cou 2 × 5 s par sens. Mains A.",
-          "minutes": 35
-        },
-        {
-          "day": 1,
-          "name": "Footing",
-          "detail": "45 min E, en conversation.",
-          "minutes": 45
-        },
-        {
-          "day": 2,
-          "name": "Cardio",
-          "detail": "12 min E + 3 × 6 min T, 2 min E entre les blocs + 10 min E.",
-          "minutes": 44
-        },
-        {
-          "day": 4,
-          "name": "Renfo B",
-          "detail": "2 × 9 répétitions pour les exercices 1 à 3. 2 × 20 s pour 4 et 5. Cou 2 × 5 s par sens. Mains B.",
-          "minutes": 35
-        },
-        {
-          "day": 6,
-          "name": "Endurance",
-          "detail": "60 min E à allure régulière. Rester facile dans les côtes.",
-          "minutes": 60
-        }
-      ],
-      "nset": 2,
-      "reps": 9,
-      "sec": 20,
-      "nneck": 2,
-      "neck": 5,
-      "circuit": 0,
-      "test": false
-    },
-    {
-      "week": 6,
-      "phase": "Force utile",
-      "goal": "Ajouter une répétition seulement si la technique reste nette.",
-      "sessions": [
-        {
-          "day": 0,
-          "name": "Renfo A",
-          "detail": "2 × 10 répétitions pour les exercices 1 à 3. 2 × 25 s pour 4 et 5. Cou 2 × 5 s par sens. Mains A.",
-          "minutes": 40
-        },
-        {
-          "day": 1,
-          "name": "Footing",
-          "detail": "45 min E, en conversation.",
-          "minutes": 45
-        },
-        {
-          "day": 2,
-          "name": "Cardio",
-          "detail": "12 min E + 2 × 10 min T, 3 min E entre les blocs + 10 min E.",
-          "minutes": 45
-        },
-        {
-          "day": 4,
-          "name": "Renfo B",
-          "detail": "2 × 10 répétitions pour les exercices 1 à 3. 2 × 25 s pour 4 et 5. Cou 2 × 5 s par sens. Mains B.",
-          "minutes": 40
-        },
-        {
-          "day": 6,
-          "name": "Endurance",
-          "detail": "65 min E à allure régulière. Rester facile dans les côtes.",
-          "minutes": 65
-        }
-      ],
-      "nset": 2,
-      "reps": 10,
-      "sec": 25,
-      "nneck": 2,
-      "neck": 5,
-      "circuit": 0,
-      "test": false
-    },
-    {
-      "week": 7,
-      "phase": "Force utile",
-      "goal": "Ajouter une série sur les trois premiers exercices. Garder la charge.",
-      "sessions": [
-        {
-          "day": 0,
-          "name": "Renfo A",
-          "detail": "3 × 8 répétitions pour les exercices 1 à 3. 2 × 25 s pour 4 et 5. Cou 2 × 6 s par sens. Mains A.",
-          "minutes": 45
-        },
-        {
-          "day": 1,
-          "name": "Footing",
-          "detail": "45 min E, en conversation.",
-          "minutes": 45
-        },
-        {
-          "day": 2,
-          "name": "Cardio",
-          "detail": "15 min E + 5 × 3 min I, 2 min E entre les blocs + 10 min E.",
-          "minutes": 48
-        },
-        {
-          "day": 4,
-          "name": "Renfo B",
-          "detail": "3 × 8 répétitions pour les exercices 1 à 3. 2 × 25 s pour 4 et 5. Cou 2 × 6 s par sens. Mains B.",
-          "minutes": 45
-        },
-        {
-          "day": 6,
-          "name": "Endurance",
-          "detail": "65 min E à allure régulière. Rester facile dans les côtes.",
-          "minutes": 65
-        }
-      ],
-      "nset": 3,
-      "reps": 8,
-      "sec": 25,
-      "nneck": 2,
-      "neck": 6,
-      "circuit": 0,
-      "test": false
-    },
-    {
-      "week": 8,
-      "phase": "Bilan 2",
-      "goal": "Contrôler la récupération et refaire le bilan à charge identique.",
-      "sessions": [
-        {
-          "day": 0,
-          "name": "Renfo A",
-          "detail": "2 × 8 répétitions pour les exercices 1 à 3. 2 × 20 s pour 4 et 5. Cou 1 × 5 s par sens. Bilan sur la première série. Mains A.",
-          "minutes": 30
-        },
-        {
-          "day": 1,
-          "name": "Footing",
-          "detail": "35 min E, en conversation. Bilan sur 20 min au même rythme après 10 min faciles.",
-          "minutes": 35
-        },
-        {
-          "day": 2,
-          "name": "Cardio",
-          "detail": "35 min E, terrain plat.",
-          "minutes": 35
-        },
-        {
-          "day": 4,
-          "name": "Renfo B",
-          "detail": "2 × 8 répétitions pour les exercices 1 à 3. 2 × 20 s pour 4 et 5. Cou 1 × 5 s par sens. Mains B. Bilan sur la première série.",
-          "minutes": 30
-        },
-        {
-          "day": 6,
-          "name": "Endurance",
-          "detail": "50 min E à allure régulière. Rester facile dans les côtes.",
-          "minutes": 50
-        }
-      ],
-      "nset": 2,
-      "reps": 8,
-      "sec": 20,
-      "nneck": 1,
-      "neck": 5,
-      "circuit": 0,
-      "test": true
-    },
-    {
-      "week": 9,
-      "phase": "Répétition",
-      "goal": "Découvrir le circuit, en gardant les mains souples.",
-      "sessions": [
-        {
-          "day": 0,
-          "name": "Renfo A",
-          "detail": "3 × 8 répétitions pour les exercices 1 à 3. 2 × 25 s pour 4 et 5. Cou 2 × 6 s par sens. Mains A.",
-          "minutes": 45
-        },
-        {
-          "day": 1,
-          "name": "Footing",
-          "detail": "45 min E, en conversation.",
-          "minutes": 45
-        },
-        {
-          "day": 2,
-          "name": "Cardio",
-          "detail": "12 min E + 3 × 7 min T, 2 min E entre les blocs + 10 min E.",
-          "minutes": 47
-        },
-        {
-          "day": 4,
-          "name": "Circuit C",
-          "detail": "2 tours de 6 ateliers. 30 s de travail et 30 s de transition. 2 min entre les tours. Cou 2 × 6 s par sens avant. Pas de serrage en fin de séance.",
-          "minutes": 30
-        },
-        {
-          "day": 6,
-          "name": "Endurance",
-          "detail": "60 min E à allure régulière. Rester facile dans les côtes.",
-          "minutes": 60
-        }
-      ],
-      "nset": 3,
-      "reps": 8,
-      "sec": 25,
-      "nneck": 2,
-      "neck": 6,
-      "circuit": 2,
-      "test": false
-    },
-    {
-      "week": 10,
-      "phase": "Répétition",
-      "goal": "Tester deux efforts faciles espacés et le ravitaillement.",
-      "sessions": [
-        {
-          "day": 0,
-          "name": "Renfo A",
-          "detail": "3 × 8 répétitions pour les exercices 1 à 3. 2 × 25 s pour 4 et 5. Cou 2 × 6 s par sens. Mains A.",
-          "minutes": 45
-        },
-        {
-          "day": 1,
-          "name": "Footing",
-          "detail": "45 min E, en conversation.",
-          "minutes": 45
-        },
-        {
-          "day": 2,
-          "name": "Cardio",
-          "detail": "15 min E + 5 × 3 min I, 2 min E entre les blocs + 10 min E.",
-          "minutes": 48
-        },
-        {
-          "day": 4,
-          "name": "Circuit C",
-          "detail": "2 tours de 6 ateliers. 30 s de travail et 30 s de transition. 2 min entre les tours. Cou 2 × 6 s par sens avant. Pas de serrage en fin de séance.",
-          "minutes": 30
-        },
-        {
-          "day": 6,
-          "name": "Deux sorties E",
-          "detail": "30 min E puis 30 min E après 2 à 3 h de pause. Tester la collation. Si fatigue, remplacer par 45 min E au total. Noter un effort moyen.",
-          "minutes": 60
-        }
-      ],
-      "nset": 3,
-      "reps": 8,
-      "sec": 25,
-      "nneck": 2,
-      "neck": 6,
-      "circuit": 2,
-      "test": false
-    },
-    {
-      "week": 11,
-      "phase": "Répétition",
-      "goal": "Conserver la même amplitude au troisième tour du circuit.",
-      "sessions": [
-        {
-          "day": 0,
-          "name": "Renfo A",
-          "detail": "3 × 8 répétitions pour les exercices 1 à 3. 2 × 30 s pour 4 et 5. Cou 2 × 7 s par sens. Mains A.",
-          "minutes": 45
-        },
-        {
-          "day": 1,
-          "name": "Footing",
-          "detail": "45 min E, en conversation.",
-          "minutes": 45
-        },
-        {
-          "day": 2,
-          "name": "Cardio",
-          "detail": "12 min E + 2 × 12 min T, 3 min E entre les blocs + 10 min E.",
-          "minutes": 49
-        },
-        {
-          "day": 4,
-          "name": "Circuit C",
-          "detail": "3 tours de 6 ateliers. 30 s de travail et 30 s de transition. 2 min entre les tours. Cou 2 × 7 s par sens avant. Pas de serrage en fin de séance.",
-          "minutes": 38
-        },
-        {
-          "day": 6,
-          "name": "Endurance",
-          "detail": "65 min E à allure régulière. Rester facile dans les côtes.",
-          "minutes": 65
-        }
-      ],
-      "nset": 3,
-      "reps": 8,
-      "sec": 30,
-      "nneck": 2,
-      "neck": 7,
-      "circuit": 3,
-      "test": false
-    },
-    {
-      "week": 12,
-      "phase": "Bilan 3",
-      "goal": "Comparer avec S8. Choisir la dernière charge bien tolérée.",
-      "sessions": [
-        {
-          "day": 0,
-          "name": "Renfo A",
-          "detail": "2 × 8 répétitions pour les exercices 1 à 3. 2 × 20 s pour 4 et 5. Cou 1 × 5 s par sens. Bilan sur la première série. Mains A.",
-          "minutes": 30
-        },
-        {
-          "day": 1,
-          "name": "Footing",
-          "detail": "35 min E, en conversation. Bilan sur 20 min au même rythme après 10 min faciles.",
-          "minutes": 35
-        },
-        {
-          "day": 2,
-          "name": "Cardio",
-          "detail": "30 min E. Pas de test maximal.",
-          "minutes": 30
-        },
-        {
-          "day": 4,
-          "name": "Renfo B",
-          "detail": "2 × 8 répétitions pour les exercices 1 à 3. 2 × 20 s pour 4 et 5. Cou 1 × 5 s par sens. Mains B. Bilan sur la première série.",
-          "minutes": 30
-        },
-        {
-          "day": 6,
-          "name": "Endurance",
-          "detail": "45 min E à allure régulière. Rester facile dans les côtes.",
-          "minutes": 45
-        }
-      ],
-      "nset": 2,
-      "reps": 8,
-      "sec": 20,
-      "nneck": 1,
-      "neck": 5,
-      "circuit": 0,
-      "test": true
-    },
-    {
-      "week": 13,
-      "phase": "Répétition",
-      "goal": "Répéter la routine de récupération, sans chercher de record.",
-      "sessions": [
-        {
-          "day": 0,
-          "name": "Renfo A",
-          "detail": "2 × 8 répétitions pour les exercices 1 à 3. 2 × 25 s pour 4 et 5. Cou 2 × 6 s par sens. Mains A.",
-          "minutes": 35
-        },
-        {
-          "day": 1,
-          "name": "Footing",
-          "detail": "40 min E, en conversation.",
-          "minutes": 40
-        },
-        {
-          "day": 2,
-          "name": "Cardio",
-          "detail": "12 min E + 3 × 6 min T, 2 min E entre les blocs + 10 min E.",
-          "minutes": 44
-        },
-        {
-          "day": 4,
-          "name": "Circuit C",
-          "detail": "3 tours de 6 ateliers. 30 s de travail et 30 s de transition. 2 min entre les tours. Cou 2 × 6 s par sens avant. Pas de serrage en fin de séance.",
-          "minutes": 35
-        },
-        {
-          "day": 6,
-          "name": "Deux sorties E",
-          "detail": "30 min E puis 35 min E après 2 à 3 h de pause. Tester la collation. Si fatigue, remplacer par 45 min E au total. Noter un effort moyen.",
-          "minutes": 65
-        }
-      ],
-      "nset": 2,
-      "reps": 8,
-      "sec": 25,
-      "nneck": 2,
-      "neck": 6,
-      "circuit": 3,
-      "test": false
-    },
-    {
-      "week": 14,
-      "phase": "Allègement",
-      "goal": "Faire disparaître la fatigue musculaire. Aucun nouveau geste.",
-      "sessions": [
-        {
-          "day": 0,
-          "name": "Renfo A",
-          "detail": "1 × 8 répétitions pour les exercices 1 à 3. 1 × 15 s pour 4 et 5. Cou 1 × 5 s par sens. Sans travail des mains.",
-          "minutes": 25
-        },
-        {
-          "day": 1,
-          "name": "Footing",
-          "detail": "35 min E, en conversation.",
-          "minutes": 35
-        },
-        {
-          "day": 2,
-          "name": "Cardio",
-          "detail": "12 min E + 3 × 3 min T, 2 min E entre les blocs + 10 min E.",
-          "minutes": 35
-        },
-        {
-          "day": 4,
-          "name": "Footing",
-          "detail": "30 min E ou repos. Week-end libre pour le voyage et le sommeil.",
-          "minutes": 30
-        }
-      ],
-      "nset": 1,
-      "reps": 8,
-      "sec": 15,
-      "nneck": 1,
-      "neck": 5,
-      "circuit": 0,
-      "test": false
-    },
-    {
-      "week": 15,
-      "phase": "Course",
-      "goal": "Préserver le sommeil et la disponibilité pour les essais.",
-      "sessions": [
-        {
-          "day": 0,
-          "name": "Footing facultatif",
-          "detail": "20 min E ou repos si déplacement ou fatigue. Aucun renforcement.",
-          "minutes": 20
-        },
-        {
-          "day": 1,
-          "name": "Mobilité douce",
-          "detail": "10 min sans fatigue. Marche 4 min, mobilité des hanches et épaules 4 min, respiration calme 2 min. Repos si essais.",
-          "minutes": 10
-        }
-      ],
-      "nset": 0,
-      "reps": 0,
-      "sec": 0,
-      "nneck": 0,
-      "neck": 0,
-      "circuit": 0,
-      "test": false
+import { strength } from './training.js'
+
+// La VMA est en km/h, le pourcentage en points (70 pour 70 %).
+export function pace(vma, percent) {
+  const seconds = Math.round(360000 / (vma * percent))
+  return Math.floor(seconds / 60) + '′' + String(seconds % 60).padStart(2, '0') + '″'
+}
+
+function target(vma, low, high) {
+  return `${low}–${high} % VMA · ${pace(vma, low)} à ${pace(vma, high)}/km`
+}
+
+function step(type, minutes, title, dose, how, tip, why) {
+  return { type, seconds: minutes * 60, title, dose, how, tip, why }
+}
+
+function warm(minutes) {
+  return step(
+    'warm',
+    minutes,
+    'Échauffement',
+    'Effort 1–2/10',
+    'Marche une minute, puis trottine en accélérant très progressivement.',
+    'Tu dois pouvoir parler sans effort. Si tes jambes restent lourdes, garde la sortie facile.',
+    'Le cœur et les muscles s’adaptent progressivement à l’effort.'
+  )
+}
+
+function cool(minutes) {
+  return step(
+    'cool',
+    minutes,
+    'Retour au calme',
+    'Effort 1–2/10',
+    'Ralentis en trottinant, puis marche les deux dernières minutes.',
+    'Note le temps réellement couru ou marché et ton effort global sur 10.',
+    'La respiration et la fréquence cardiaque redescendent progressivement.'
+  )
+}
+
+function easyRun(vma, kind, minutes, taper) {
+  const optional = taper && kind === 'long'
+  const [title, summary, why] = optional
+    ? ['Décrassage', 'Facultatif', 'Bouger un peu avant la course tout en gardant de la fraîcheur.']
+    : {
+        easy: [
+          'Footing',
+          'Endurance facile',
+          'Développer ton endurance tout en laissant les muscles récupérer du renforcement.'
+        ],
+        quality: [
+          'Footing léger',
+          'Souffle facile',
+          'Conserver le rythme des trois sorties en limitant la fatigue musculaire.'
+        ],
+        long: [
+          'Sortie longue',
+          'Allure régulière',
+          'Tenir un effort régulier et garder les épaules et les mains détendues, même en fin de relais.'
+        ]
+      }[kind]
+  const start = minutes >= 30 ? 10 : 5
+  const body = step(
+    'work',
+    minutes - start - 5,
+    'Endurance facile',
+    target(vma, 60, 70),
+    'Cours à 2–3/10. Tu dois pouvoir dire plusieurs phrases entières sans reprendre ton souffle.',
+    'La respiration prime sur l’allure. Ralentis en côte ou par forte chaleur, quitte à marcher.',
+    'Accumuler des minutes à faible effort construit ta base aérobie.'
+  )
+  const advice = optional
+    ? 'Repose-toi en cas de déplacement, de roulage ou de fatigue. Ne rattrape pas cette sortie.'
+    : 'Effort 2–3/10. Garde des appuis légers. Après un gros roulage ou une mauvaise nuit, raccourcis ou repose-toi.'
+  return { title, summary, seconds: minutes * 60, why, advice, steps: [warm(start), body, cool(5)] }
+}
+
+// Chaque paire donne un nombre de fractions et leur durée en minutes.
+// On conserve toujours au moins 10 min d’échauffement et 5 min de retour au calme.
+function timedBlock([count, work]) {
+  const pause = work === 1 ? 1 : 2
+  return { count, work, pause, length: count * work + (count - 1) * pause }
+}
+
+const tempo = [
+  [3, 1],
+  [3, 2],
+  [3, 3],
+  [4, 3],
+  [3, 4],
+  [3, 5],
+  [4, 4],
+  [3, 6],
+  [4, 5]
+].map(timedBlock)
+const faster = [
+  [3, 1],
+  [3, 2],
+  [4, 2],
+  [5, 2],
+  [4, 3],
+  [5, 3],
+  [4, 4],
+  [6, 3]
+].map(timedBlock)
+
+function intervals({ vma, focus }, number, minutes) {
+  const fast = focus === 'cardio' && number >= 9
+  const table = fast ? faster : tempo
+  const active = number - Math.floor(number / 4) // Les semaines de récupération ne font pas avancer les paliers.
+  const ceiling = focus === 'strength' ? 4 : table.length - 1
+  const index = Math.min(ceiling, fast ? active - 5 : active - 2)
+  const { count, work, length, pause } = table
+    .slice(0, index + 1)
+    .findLast((item) => item.length <= minutes - 15 && item.count * item.work <= minutes / 2)
+
+  const title = fast ? 'Fractionné' : 'Tempo'
+  const dose = fast ? target(vma, 80, 85) : target(vma, 75, 80)
+  const effort = fast ? '6–7/10, quelques mots à la fois' : '5–6/10, phrases courtes'
+  const summary = `${count} × ${work} min`
+  const why = fast
+    ? 'Répéter des efforts soutenus et retrouver ton souffle entre deux accélérations.'
+    : 'Stabiliser ta respiration à un rythme soutenu pour mieux enchaîner les efforts en relais.'
+  const advice = `Effort ${effort}. Si tu es fatigué ou si tu roules sur piste cette semaine, remplace les blocs par du footing facile.`
+  const start = Math.min(15, minutes - length - 5)
+  const finish = Math.min(10, minutes - length - start)
+  const steps = [warm(start)]
+  const extra = minutes - start - length - finish
+  if (extra) {
+    steps.push(
+      step(
+        'work',
+        extra,
+        'Mise en rythme',
+        target(vma, 60, 70),
+        'Cours facilement à 2–3/10, en gardant une respiration régulière.',
+        'Tu dois pouvoir parler normalement avant la première accélération.',
+        'Ce temps facile complète le volume sans ajouter de fractions intenses.'
+      )
+    )
+  }
+  for (let i = 1; i <= count; i++) {
+    steps.push(
+      step(
+        'work',
+        work,
+        `${title} ${i}/${count}`,
+        dose,
+        `Accélère en douceur sur terrain plat. Vise ${effort}.`,
+        'Garde la même allure sur chaque bloc. Si tu dépasses l’effort cible, finis en footing facile.',
+        why
+      )
+    )
+    if (i < count) {
+      steps.push(
+        step(
+          'rest',
+          pause,
+          'Récupération',
+          'Effort 1–2/10',
+          'Trottine très lentement ou marche. Relâche les épaules et desserre les poings.',
+          'Si tu ne peux pas parler normalement à la fin de la pause, termine la séance à allure facile.',
+          'Reprendre ton souffle permet de repartir sans dégrader ta foulée.'
+        )
+      )
     }
+  }
+  steps.push(cool(finish))
+  return { title, summary, seconds: minutes * 60, why, advice, steps }
+}
+
+function guidance({ focus, mode }, number, reduced, taper, slot, sessions) {
+  if (taper)
+    return [
+      'Affûtage',
+      'Les séances raccourcissent avant la course. Privilégie le sommeil et le repos dès les premiers essais.'
+    ]
+  if (reduced)
+    return [
+      'Récupération',
+      'Le volume baisse pour assimiler les efforts. Compare ton ressenti à allure égale sur le même parcours.'
+    ]
+  if (number === 1)
+    return [
+      'Apprentissage',
+      'Garde les sorties faciles pour apprendre les gestes. Note ton effort sur un parcours que tu pourras refaire.'
+    ]
+  if (number === 2)
+    return [
+      'Apprentissage',
+      'Garde le même rythme de course pour te concentrer sur le contrôle de chaque mouvement.'
+    ]
+  if (mode === 'base')
+    return [
+      'Endurance',
+      [
+        'Reprends le dernier palier de renforcement si tes muscles ont récupéré. Les deux sorties restent faciles.',
+        'Conserve une foulée souple pour pouvoir travailler la précision des appuis pendant le renforcement.',
+        'En fin de sortie longue, vérifie que tu peux encore parler normalement. Si besoin, ralentis.'
+      ][slot]
+    ]
+  if (number === 3)
+    return [
+      'Endurance',
+      'De courts blocs à allure soutenue t’apprennent à accélérer puis à retrouver un souffle facile.'
+    ]
+  if (focus === 'strength')
+    return [
+      'Renforcement',
+      [
+        'Le volume de course reste modéré pour travailler les appuis et le gainage avec précision.',
+        'Garde la même résistance pour consolider tes gestes. Répète le palier précédent si la posture se dégrade.',
+        'Évalue ta marge à la fin de chaque série. Tu dois pouvoir faire encore trois répétitions propres.'
+      ][slot]
+    ]
+  const blocks = sessions.find((s) => s.kind === 'quality').summary
+  if (focus === 'cardio' && number >= 9)
+    return [
+      'Fractionné',
+      [
+        'Les fractions plus vives entraînent la récupération entre les efforts. Reste sous contrôle jusqu’à la dernière.',
+        `Sur les ${blocks}, retrouve un souffle calme à chaque pause pour repartir avec la même foulée.`,
+        'La régularité des fractions prime sur la vitesse. Termine sans accélération finale.'
+      ][slot]
+    ]
+  if (number <= 7)
+    return [
+      'Construction',
+      `Les blocs de ${blocks} développent ton endurance. Garde les autres sorties faciles pour récupérer.`
+    ]
+  return [
+    'Relais',
+    [
+      `Gère les ${blocks} comme des relais. Pars avec de la marge pour finir au même rythme.`,
+      'En fin de sortie longue, vérifie que tes mains et tes épaules restent relâchées malgré la fatigue.',
+      'Après chaque bloc, observe ton souffle. Note si le temps de récupération suffit pour reparler normalement.'
+    ][slot]
   ]
-};
+}
+
+function buildWeek(profile, number) {
+  const { mode, weekly, vma, band, focus } = profile
+  const block = Math.floor((number - 1) / 4)
+  const slot = (number - 1) % 4
+  const last = number === profile.weeks
+  const taper = last && Boolean(profile.race)
+  const reduced = slot === 3 || last
+  const light = mode === 'light'
+
+  // Après un allègement, on reprend au dernier palier acquis. Un seul renfo
+  // hebdomadaire fait progresser deux fois plus lentement.
+  const stage = Math.min(12, block * 2 + slot + 1)
+  const eased = reduced ? Math.max(1, Math.min(11, block * 2 + slot - 1)) : stage
+  const level = taper ? 1 : light ? Math.ceil(eased / 2) : eased
+
+  // Le volume se rapporte aux trois sorties habituelles. La formule à deux
+  // sorties retire le jeudi sans reporter ses minutes ailleurs.
+  const scale = [0.9, 0.975, 1.025, 1.075, 1.125, 1.15][block]
+  const reduction = taper ? 0.5 : last && slot === 0 ? 0.65 : reduced ? 0.78 : 1
+  const load = weekly * scale * (focus === 'strength' ? 0.9 : 1) * reduction
+  // Sur les sorties courtes un arrondi à 5 min produirait des bonds trop grands.
+  const unit = weekly < 120 ? 1 : 5
+  const minutes = (share, cap, min = 15) =>
+    Math.min(cap, Math.max(taper ? 12 : reduced ? 15 : min, unit * Math.round((load * share) / unit)))
+  const sessions = []
+  function add(day, kind, session) {
+    sessions.push({ day, kind, id: `${number}-${kind}`, ...session })
+  }
+
+  const first = light && number % 2 === 0 ? 'B' : 'A'
+  add(0, first, strength(first, level, band))
+  const cardio = focus === 'cardio'
+  const easyShare = cardio ? (mode === 'base' ? 0.32 : 0.3) : 0.28
+  add(1, 'easy', easyRun(vma, 'easy', minutes(easyShare, 70), taper))
+  if (mode !== 'base') {
+    const time = minutes(cardio ? 0.33 : 0.32, 75, 20)
+    add(
+      3,
+      'quality',
+      number <= 2 || reduced ? easyRun(vma, 'quality', time, taper) : intervals(profile, number, time)
+    )
+  }
+  if (!light) add(4, 'B', strength('B', level, band))
+  const long = minutes(cardio && mode !== 'base' ? 0.37 : 0.4, taper ? 20 : 90, 20)
+  add(taper ? 5 : 6, 'long', easyRun(vma, 'long', long, taper))
+  const [phase, goal] = guidance(profile, number, reduced, taper, slot, sessions)
+  return { number, phase, goal, level, sessions }
+}
+
+export function buildPlan(profile) {
+  return Array.from({ length: profile.weeks }, (_, i) => buildWeek(profile, i + 1))
+}

@@ -1,300 +1,289 @@
-// Le minuteur couvre une phase de course ou une seule exécution de la dose indiquée.
-function step(art, seconds, title, dose, how, tip, why) {
-  return { title, dose, why, how, tip, art, seconds }
-}
-
-const zones = {
-  E: {
-    pace: '6′40 à 5′43/km',
-    feel: 'Effort 2 à 3/10, phrases entières.',
-    why: 'L’endurance facile aide à enchaîner les relais en préservant les jambes pour les appuis.'
+// Les durées de travail sont dictées par le geste. Le nombre de répétitions
+// est un plafond, jamais une raison d’accélérer si le geste se dégrade.
+export const exercises = {
+  squat: {
+    title: 'Squat au poids du corps',
+    area: 'Cuisses et fessiers',
+    how: 'Pieds à largeur d’épaules, talons au sol. Recule le bassin et plie les genoux en 2 s. Remonte en 2 s en soufflant.',
+    tip: 'Garde les genoux dans l’axe des pieds. Arrête la descente avant que le dos s’arrondisse.',
+    why: 'Les jambes portent le bassin quand tu décolles de la selle en prenant appui sur les repose-pieds.',
+    easier: 'Pose une main au mur et descends moins bas.',
+    harder: 'Descends quelques centimètres plus bas, talons au sol.'
   },
-  T: {
-    pace: '5′20 à 5′00/km',
-    feel: '75 à 80 % de VMA, effort 5 à 6/10, phrases courtes.',
-    why: 'Le tempo développe la capacité à soutenir un effort régulier quand la respiration s’accélère.'
+  wallPull: {
+    title: 'Pression des coudes',
+    area: 'Dos et épaules',
+    how: 'Debout, dos au mur, coudes à angle droit près des côtes. Presse les coudes contre le mur 2 s en soufflant à 3/10, puis relâche 2 s.',
+    tip: 'Garde la tête libre, les épaules basses et les côtes immobiles.',
+    why: 'Le haut du dos stabilise les épaules quand les bras travaillent au freinage.',
+    easier: 'Appuie à peine, juste assez pour sentir les omoplates se rapprocher.',
+    harder: 'Monte à 4/10 sans cambrer ou passe à l’écartement avec une bande légère.'
   },
-  I: {
-    pace: '5′00 à 4′42/km',
-    feel: '80 à 85 % de VMA, effort 6 à 7/10, quelques mots à la fois.',
-    why: 'Répéter des efforts soutenus entraîne à récupérer entre deux périodes exigeantes.'
+  bandPull: {
+    title: 'Écartement à l’élastique',
+    area: 'Dos et épaules',
+    how: 'Debout, tiens une bande longue et légère devant la poitrine, bras presque tendus. Écarte les mains en 2 s en soufflant. Reviens en 2 s sans lâcher.',
+    tip: 'Vérifie la bande avant usage. Garde-la sous les épaules, loin du visage. Garde 3 répétitions en réserve.',
+    why: 'La bande sollicite le haut du dos pour stabiliser les épaules au guidon.',
+    easier:
+      'Espace davantage les mains au départ ou presse les coudes contre un mur, 2 s de pression puis 2 s de repos.',
+    harder: 'Rapproche les mains de 2 cm au départ avec la même bande. Garde les épaules basses.'
+  },
+  push: {
+    title: 'Pompe au mur',
+    area: 'Pectoraux et bras',
+    how: 'Face au mur, bras tendus, pose les mains à hauteur de poitrine, un peu plus larges que les épaules. Plie les coudes en 2 s, repousse en 2 s en soufflant.',
+    tip: 'Garde épaules, bassin et chevilles alignés. Oriente les coudes en diagonale vers le bas.',
+    why: 'Pectoraux et triceps aident à contrôler l’appui des bras au freinage.',
+    easier: 'Rapproche les pieds du mur et fléchis moins les coudes.',
+    harder: 'Sur un sol non glissant, recule les pieds de 5 cm sans creuser le dos.'
+  },
+  rider: {
+    title: 'Position de pilotage',
+    area: 'Cuisses et tronc',
+    how: 'Debout, pieds à largeur de bassin. Plie un peu les genoux, fesses en arrière, buste légèrement incliné, dos droit. Tiens en respirant.',
+    tip: 'Relâche les mains, coudes souples. Redresse-toi si le dos s’arrondit.',
+    why: 'Tenir le buste avec les jambes et le tronc limite le poids porté par les mains.',
+    easier: 'Redresse un peu le buste et plie moins les genoux.',
+    harder: 'Avance les mains de quelques centimètres, épaules basses et dos stable.'
+  },
+  bridge: {
+    title: 'Pont fessier',
+    area: 'Fessiers et arrière des cuisses',
+    how: 'Sur le dos, genoux pliés, pieds à plat à largeur de bassin. Pousse dans les talons en soufflant. Monte le bassin en 2 s, redescends en 2 s.',
+    tip: 'Arrête-toi à l’alignement épaules, hanches et genoux. Ne pousse pas sur la tête.',
+    why: 'Les fessiers aident à soulever le bassin pour changer de côté sur la selle.',
+    easier: 'Décolle le bassin de quelques centimètres seulement.',
+    harder: 'Croise les bras sur la poitrine et garde le bassin horizontal.'
+  },
+  slide: {
+    title: 'Gainage sur le dos',
+    area: 'Abdominaux',
+    how: 'Sur le dos, genoux pliés, pieds à plat. Rentre légèrement le ventre. Glisse un talon loin de toi en 2 s en soufflant. Ramène-le en 2 s. Alterne.',
+    tip: 'Garde le bassin immobile et la courbure du bas du dos constante.',
+    why: 'Le tronc apprend à rester stable pendant que les jambes changent d’appui.',
+    easier: 'Avance le talon de quelques centimètres seulement.',
+    harder: 'Allonge progressivement la jambe jusqu’à la tendre, talon au sol.'
+  },
+  squeeze: {
+    title: 'Pression des genoux',
+    area: 'Intérieur des cuisses',
+    how: 'Sur le dos, genoux pliés et pieds à plat, cale un pull plié entre les genoux. Serre à 3/10 en soufflant pendant 2 s, puis relâche 2 s.',
+    tip: 'Garde le bassin posé. Arrête en cas de douleur dans l’aine.',
+    why: 'Les adducteurs dosent le contact des genoux avec le réservoir.',
+    easier: 'Effleure le tissu sans chercher à le comprimer.',
+    harder: 'Passe à 4/10 au maximum et relâche complètement à chaque fois.'
+  },
+  shift: {
+    title: 'Transfert latéral',
+    area: 'Hanches et cuisses',
+    how: 'Pieds plus écartés que les épaules, talons au sol. En 2 s, décale les hanches vers un côté en pliant ce genou. Reviens au centre en 2 s en soufflant. Alterne.',
+    tip: 'Aligne le genou avec le pied. Garde les deux pieds au sol et le dos long.',
+    why: 'Déplacer le bassin d’un côté à l’autre prépare les changements d’appui en virage.',
+    easier: 'Prends appui contre un mur et réduis le déplacement.',
+    harder: 'Déplace le bassin un peu plus loin sans laisser le genou rentrer.'
+  },
+  hinge: {
+    title: 'Bascule des hanches',
+    area: 'Fessiers et dos',
+    how: 'Pieds à largeur de bassin, genoux souples, mains sur les cuisses. Pousse les fesses en arrière en 2 s, buste incliné. Redresse-toi en 2 s en soufflant.',
+    tip: 'Garde le dos droit et la tête dans son prolongement. Sens une légère tension derrière les cuisses.',
+    why: 'Apprendre à incliner le buste depuis les hanches aide à conserver une position stable sur la moto.',
+    easier: 'Recule les hanches de quelques centimètres, sans chercher à descendre.',
+    harder: 'Croise les bras sur la poitrine pour retirer l’appui des mains.'
+  },
+  neck: {
+    title: 'Recul du menton',
+    area: 'Nuque',
+    how: 'Debout, regard à l’horizontale, épaules basses. Recule doucement la tête comme pour faire un double menton en 2 s. Relâche en 2 s.',
+    tip: 'Respire, sans incliner la tête ni pousser avec les mains. Arrête en cas de gêne, de vertige ou de douleur.',
+    why: 'Ce petit mouvement aide à repérer une position neutre de la nuque pour garder le regard stable.',
+    easier: 'Réduis le mouvement à quelques millimètres.',
+    harder: 'Reprends le même geste, buste légèrement penché, sans casque ni charge.'
+  },
+  grip: {
+    title: 'Prise et relâchement',
+    area: 'Mains et avant-bras',
+    how: 'Debout, coudes pliés, poignets droits. Ferme les deux mains sans forcer à 2/10 pendant 2 s. Ouvre et écarte les doigts pendant 2 s.',
+    tip: 'Desserre complètement les mains. Arrête si douleur, engourdissement ou perte de force.',
+    why: 'Alterner prise et ouverture entraîne le relâchement des mains entre deux freinages.',
+    easier: 'Ferme les doigts sans aucune pression.',
+    harder: 'Garde la prise légère et tends davantage les doigts à l’ouverture.'
+  },
+  side: {
+    title: 'Gainage latéral',
+    area: 'Abdominaux et hanches',
+    how: 'Sur le côté, coude sous l’épaule, genoux pliés à angle droit. Pousse sur l’avant-bras et les genoux. Lève le bassin pour aligner épaules, hanches et genoux.',
+    tip: 'Garde les hanches superposées et respire. Repose le bassin dès qu’il commence à retomber.',
+    why: 'Les muscles du flanc limitent la bascule du buste quand tu te décales en virage.',
+    easier: 'Aide-toi de la main libre posée au sol devant la poitrine.',
+    harder: 'Pose la main libre sur la hanche sans tourner le buste.'
   }
 }
 
-function run(minutes, zone, title, how, tip, why = zones[zone].why) {
-  const { pace, feel } = zones[zone]
-  return step('run', minutes * 60, title, `${minutes} min · ${zone} · ${pace}`, `${how} ${feel}`, tip, why)
+// Le deuxième tour se construit par paires de mouvements. Les maintiens
+// augmentent à répétitions constantes entre les paliers 9 et 10.
+const levels = [
+  // Répétitions, secondes par maintien, exercices repris au deuxième tour
+  [6, 10, 0],
+  [8, 10, 0],
+  [10, 10, 0],
+  [8, 10, 2],
+  [8, 10, 4],
+  [8, 10, 6],
+  [8, 10, 7],
+  [9, 10, 7],
+  [10, 10, 7],
+  [10, 15, 7],
+  [11, 15, 7],
+  [12, 20, 7]
+]
+
+export function strengthTarget(level) {
+  const [reps, hold, extra] = levels[level - 1]
+  const rounds = extra === 7 ? '2 tours' : extra ? '1 tour + ' + extra + ' exercices' : '1 tour'
+  return `${rounds} · ${reps} répétitions · ${hold} s de maintien`
 }
 
-function startRun(minutes, tip, title = 'Échauffement facile') {
-  return run(minutes, 'E', title,
-    'Pars en trottinant, puis trouve progressivement ton rythme de conversation.',
-    tip, 'Un début progressif prépare le souffle et laisse le temps de vérifier les appuis.')
-}
-
-function finishRun(minutes) {
-  return run(minutes, 'E', 'Retour au calme',
-    'Laisse redescendre le rythme. Garde les bras et les mains détendus.',
-    'Termine avec de la marge. Note la durée réelle et l’effort global sur 10.',
-    'Cette fin facile limite la fatigue avant les prochaines séances.')
-}
-
-function intervals(session) {
-  // La séance du mercredi donne les durées et le nombre de fractions dans le calendrier.
-  const match = session.detail.match(/(\d+) min E \+ (\d+) × (\d+) min ([TI]), (\d+) min E entre les blocs \+ (\d+) min E/)
-  if (!match) throw new Error('Vérifier le découpage des intervalles du mercredi.')
-  const [, warm, count, work, zone, recovery, cool] = match
-  const tempo = zone === 'T'
-  const steps = [startRun(Number(warm), 'Le souffle prime sur l’allure. En cas de fatigue ou de roulage, garde la sortie facile.')]
-  for (let i = 1; i <= Number(count); i++) {
-    steps.push(run(Number(work), zone, `${tempo ? 'Tempo' : 'Intervalle'} ${i} sur ${count}`,
-      tempo ? 'Accélère progressivement. Stabilise ton allure sur terrain plat.' : 'Trouve une foulée vive et souple. Garde le même rythme du début à la fin.',
-      'Si tu dépasses 7/10, termine la sortie en E. Ralentis par forte chaleur ou en côte.'))
-    if (i < Number(count)) {
-      steps.push(run(Number(recovery), 'E', 'Récupération en trottinant',
-        'Ralentis pour retrouver une respiration régulière.',
-        'Tu peux descendre sous 9 km/h. Si le souffle ne revient pas, reste en E.',
-        'Retrouver son souffle permet de repartir sans accumuler une fatigue excessive.'))
-    }
+const routines = {
+  A: {
+    title: 'Jambes & gainage',
+    why: 'Porte le buste avec les jambes et le tronc pour garder les mains légères au freinage.',
+    movements: ['squat', 'wallPull', 'push', 'rider', 'bridge', 'slide', 'squeeze']
+  },
+  B: {
+    title: 'Dos & posture',
+    why: 'Stabilise le haut du dos et le bassin pendant les changements d’appui. Apprends à relâcher les mains.',
+    movements: ['shift', 'wallPull', 'push', 'hinge', 'neck', 'grip', 'side']
   }
-  steps.push(finishRun(Number(cool)))
-  return steps
 }
 
-function doubleRun(minutes) {
+function warmUp(kind, band) {
+  const equipment = [
+    'un sol non glissant',
+    'un mur',
+    kind === 'A' && 'un pull plié',
+    band && 'une bande longue et légère en bon état'
+  ].filter(Boolean)
   return [
-    startRun(5, 'Si tu es déjà fatigué, fais une seule sortie de 45 min en E. En cas de malaise ou de douleur, arrête.', 'Échauffement du premier footing'),
-    run(25, 'E', 'Premier footing',
-      'Reste facile pour compléter les 30 min, échauffement compris.',
-      'Repère ton niveau de fatigue avant la pause.'),
-    step('rest', 0, 'Pause entre les sorties', '2 à 3 h hors entraînement',
-      'Change-toi, bois selon ta soif et prends une collation familière. Repose-toi.',
-      'Vérifie ta digestion et tes sensations. Annule la deuxième sortie si tu ne te sens pas bien.',
-      'Cette pause permet de tester une routine de récupération entre deux relais.'),
-    startRun(5, 'Repars seulement si tu as récupéré. Observe si la collation passe bien.', 'Échauffement du second footing'),
-    run(minutes - 35, 'E', 'Second footing',
-      `Complète les ${minutes - 30} min du deuxième footing, échauffement compris. Reste en conversation.`,
-      'Note la durée active des deux sorties, l’effort moyen et ta digestion. Déduis la pause du total.',
-      'Ce redémarrage renseigne sur la récupération. La précision des commandes se vérifie en piste.')
+    {
+      type: 'warm',
+      title: 'Marche active',
+      dose: '3 min',
+      seconds: 180,
+      how: 'Marche sur place. Accélère peu à peu en balançant les bras, mains souples.',
+      tip:
+        'Prévois ' +
+        equipment.slice(0, -1).join(', ') +
+        ' et ' +
+        equipment.at(-1) +
+        '. En cas de douleur, arrête.',
+      why: 'Monte doucement en température avant de solliciter les muscles.'
+    },
+    {
+      type: 'warm',
+      title: 'Pas de côté',
+      dose: '2 min',
+      seconds: 120,
+      how: 'Fais un petit pas à droite, rapproche le pied gauche. Repars à gauche. Alterne en fléchissant un peu les genoux.',
+      tip: 'Garde un rythme qui permet de parler sans effort.',
+      why: 'Prépare les hanches et les genoux aux changements d’appui.'
+    },
+    {
+      type: 'warm',
+      title: 'Épaules et mains',
+      dose: '1 min',
+      seconds: 60,
+      how: 'Marche lentement. Fais de petits cercles d’épaules vers l’arrière en ouvrant et fermant les mains.',
+      tip: 'Garde la nuque longue et les mains détendues.',
+      why: 'Mobilise les épaules, les poignets et les doigts avant les appuis.'
+    }
   ]
 }
 
-function running(week, session) {
-  const { name, minutes, detail, day } = session
-  if (name === 'Deux sorties E') return doubleRun(minutes)
-  if (name === 'Cardio' && detail.includes('×')) return intervals(session)
-  if (week.test && day === 1) {
+function recovery(seconds, nextId, title = 'Récupération') {
+  return {
+    type: 'rest',
+    title,
+    seconds,
+    dose: seconds === 90 ? '1 min 30 s' : seconds + ' s',
+    how:
+      'Relâche les muscles et respire normalement. Prépare la suite (' +
+      exercises[nextId].title.toLowerCase() +
+      ').',
+    tip: 'Mets en pause si tu as besoin de plus de temps.',
+    why: 'Récupère pour garder la même précision au geste suivant.'
+  }
+}
+
+function movement(id, round, reps, hold) {
+  const step = { ...exercises[id], type: 'work', exercise: id, round }
+  if (id === 'side') {
+    const side = { ...step, dose: hold + ' s', seconds: hold }
     return [
-      startRun(10, 'Pour le bilan, choisis un parcours plat et reprends-le lors des semaines 4, 8 et 12.'),
-      run(20, 'E', 'Bilan de l’allure facile',
-        week.week === 1 ? 'Choisis une allure à laquelle tu peux parler et garde-la pour les prochains bilans.' : 'Reprends l’allure de la première semaine, si possible dans la même météo.',
-        'Note l’allure, l’effort sur 10 et la facilité à parler. Ralentis si la conversation devient difficile.',
-        'Comparer ton souffle à allure identique aide à repérer une fatigue inhabituelle.'),
-      finishRun(minutes - 30)
+      { ...side, title: step.title + ' · gauche', how: 'En appui sur le coude gauche. ' + step.how },
+      {
+        type: 'rest',
+        title: 'Changement de côté',
+        dose: '20 s',
+        seconds: 20,
+        how: 'Repose les hanches. Tourne-toi sans précipitation sur le côté droit.',
+        tip: 'Aligne le coude sous l’épaule avant de repartir.',
+        why: 'Travaille les deux côtés avec la même qualité.'
+      },
+      { ...side, title: step.title + ' · droit', how: 'En appui sur le coude droit. ' + step.how }
     ]
   }
-  const optional = week.week === 15 || (week.week === 14 && day === 4)
-  const long = name === 'Endurance'
-  return [
-    startRun(5, optional ? 'Sortie facultative. Privilégie le repos en cas de fatigue, de déplacement ou d’essais.' : 'Sur terrain plat, vise 60 à 70 % de ta VMA. Tu peux courir plus lentement pour rester à l’aise.'),
-    run(minutes - 10, 'E', long ? 'Endurance continue' : 'Footing facile',
-      long ? 'Tiens une allure régulière. Ralentis dans les côtes pour garder du souffle.' : 'Cours de façon souple sur terrain plat. Garde le même effort sans accélération finale.',
-      'Si tu perds le fil d’une phrase, ralentis, même sous 9 km/h.'),
-    finishRun(5)
-  ]
-}
-
-function mobility() {
-  return [
-    step('warm', 240, 'Marche tranquille', '4 min',
-      'Marche à ton rythme et laisse les bras se balancer librement.',
-      'Séance facultative. Si tu roules ou si tu es fatigué, choisis le repos.',
-      'Se remettre en mouvement après le trajet aide à retrouver de la souplesse avant les essais.'),
-    step('lateral', 240, 'Hanches et épaules', '4 min',
-      'Transfère doucement ton poids d’un pied à l’autre. Mobilise les épaules avec de petits cercles, puis relâche.',
-      'Reste dans une amplitude confortable. Aucune recherche de fatigue.',
-      'Libérer les hanches et les épaules facilite les changements de position sur la moto.'),
-    step('breathe', 120, 'Respiration calme', '2 min',
-      'Installe-toi confortablement. Relâche la mâchoire et les épaules, puis respire sans forcer.',
-      'Garde le reste de la journée disponible pour les préparatifs et le sommeil.',
-      'Cette fin calme prépare à reprendre les consignes de l’équipe avec attention.')
-  ]
-}
-
-function prepare(week, type) {
-  const first = { A: 'squat vers une chaise', B: 'fente statique assistée', C: 'transfert latéral' }[type]
-  const steps = [
-    step('warm', 120, 'Mise en route', '2 min',
-      'Marche d’un bon pas ou trottine sur place. Laisse les épaules et les mains souples.',
-      'Garde assez de souffle pour parler. Prépare une chaise calée, un plan fixe, un sac léger, un coussin et une serviette.',
-      'Le corps se réchauffe progressivement avant de solliciter les appuis et les bras.'),
-    step('lateral', 120, 'Appuis et rotations', '2 min · 5 puis 6 par côté',
-      'Fais 5 transferts de poids par côté. Enchaîne 6 rotations douces du haut du dos dans chaque sens, bassin stable.',
-      'Garde les pieds au sol et une amplitude confortable.',
-      'Dissocier les mouvements du bassin et du haut du dos aide à se replacer en virage.')
-  ]
-  const bridges = 'Sur le dos, lève le bassin 6 fois. À quatre pattes, tends un bras et la jambe opposée 4 fois par côté.'
-  const tryMoves = `Fais 3 répétitions faciles de chaque geste, ${first} puis pompe inclinée.`
-  // Trois écrans d’échauffement pour garder le circuit à trois tours sous la limite de 25.
-  if (type === 'C') {
-    steps.push(step('bridge', 180, 'Tronc et gestes du circuit', '2 min + 1 min',
-      `${bridges} Finis par 3 transferts latéraux et 3 pompes inclinées.`,
-      `Réserve la dernière minute aux transferts et pompes. Après la nuque, ${week.circuit} tours de 6 ateliers.`,
-      'Les fessiers et le tronc préparent les transferts de poids et les bras se préparent à freiner.'))
-  } else {
-    steps.push(step('bridge', 120, 'Ponts et extensions', '2 min · 6 puis 4 par côté',
-      bridges, 'Garde le bassin horizontal et évite de tourner le tronc.',
-      'Les fessiers et le tronc participent au maintien du buste quand les appuis se déplacent.'))
-    steps.push(step(type === 'A' ? 'squat' : 'split', 60, 'Répétition des gestes', '1 min · 3 de chaque',
-      `${tryMoves} Choisis un support stable à bonne hauteur.`,
-      `Pour la suite, garde ${week.week <= 4 ? '3 à 4' : '2 à 3'} répétitions en réserve. Termine les séries d’un geste avant de changer.`,
-      'Essayer les mouvements à vide permet de vérifier que les appuis et les épaules restent stables.'))
+  if (id === 'rider') return [{ ...step, dose: hold + ' s', seconds: hold }]
+  if (id === 'shift' || id === 'slide') {
+    // Une répétition = un aller-retour d’un seul côté.
+    const perSide = Math.floor(reps / 2)
+    return [{ ...step, seconds: perSide * 8, dose: perSide + ' par côté · en alternance' }]
   }
-  steps.push(step('neck', week.neck, 'Nuque immobile', `${week.nneck} × ${week.neck} s par direction`,
-    'Assis droit, menton rentré, pousse contre ta main sans bouger à 2 ou 3/10. Pose la main sur le front, derrière la tête puis sur chaque tempe. Respire.',
-    'Le chrono couvre une pression. Relâche 15 à 20 s après chacune. Arrête si douleur, vertige ou engourdissement.',
-    'La nuque aide à maintenir le regard stable avec le poids du casque.'))
-  return steps
+  const count = id === 'neck' ? 5 : reps
+  return [{ ...step, seconds: count * 4, dose: count + ' répétitions · 4 s chacune' }]
 }
 
-function trainingAB(week, type) {
-  const { week: n, nset, reps, sec, test } = week
-  const count = `${nset} × ${reps} répétitions`
-  const each = `${nset} × ${reps} par côté`
-  const timed = `${Math.min(nset, 2)} × ${sec} s`
-  const rest = 'Repos de 75 à 90 s entre séries, jusqu’à 2 min si besoin.'
-  const restSides = 'Fais les deux côtés avant 75 à 90 s de repos.'
-  const timedRest = 'Repos de 45 à 60 s.'
-  const testTime = sec > 15 ? ' À 15 s, note l’effort puis finis les 20 s si possible.' : ' À 15 s, note l’effort sur 10.'
-  const firstTests = {
-    push: 'Bilan sur les 8 pompes. Choisis une hauteur laissant 3 répétitions en réserve. Note la hauteur en cm, l’effort sur 10 et la posture.',
-    squeeze: 'Bilan de départ. Repère l’épaisseur du coussin sous pression et l’écart des pieds. À 15 s, note l’effort sur 10 et toute gêne.',
-    hold: 'Bilan de départ. Repère la hauteur du bassin sur un mur ou en vidéo. À 15 s, note l’effort sur 10 et compare les deux côtés.'
+function guidance(level) {
+  if (level <= 3)
+    return 'Un tour pour apprendre les gestes. Arrête chaque série en te sentant capable de faire encore 3 répétitions propres. Respire sans bloquer.'
+  if (level <= 6)
+    return 'Les séries raccourcissent pour introduire un deuxième tour partiel. Garde 3 répétitions en réserve. En cas de fatigue, fais un seul tour.'
+  if (level <= 9)
+    return 'Répète le circuit pour développer l’endurance musculaire. Garde 3 répétitions en réserve. Saute le deuxième tour si la posture se dégrade.'
+  return 'Les maintiens s’allongent pour travailler la stabilité. Garde 3 répétitions en réserve, sans alourdir. Si tu trembles, repose-toi avant la fin du chrono.'
+}
+
+export function strength(kind, level, band = false) {
+  if (!Object.hasOwn(routines, kind) || !Number.isInteger(level) || !levels[level - 1]) {
+    throw new RangeError('Séance A ou B et palier de 1 à 12 attendus.')
   }
-  function coaching(move, usual, followUp) {
-    if (!test) return usual
-    return n === 1 ? firstTests[move] : followUp
-  }
-  const row = 'Une main en appui, hanches en arrière, dos long. Tire le sac, coude près des côtes, poignet droit.'
-  const push = 'Mains sur un plan fixe, corps aligné, descends en 2 s, coudes à 30–45° du buste.'
-  const pushWhy = 'Les pectoraux et les triceps aident à résister à la poussée au freinage.'
-  const rowWhy = 'Les muscles du dos stabilisent les omoplates pour garder les épaules basses au guidon.'
-  if (type === 'A') return [
-    step('squat', 0, 'Squat vers une chaise', count,
-      'Pieds un peu plus larges que les hanches, recule le bassin en 2 s. Effleure la chaise, talons au sol. Pousse dans les pieds et remonte en 1 à 2 s en soufflant.',
-      `Genoux dans l’axe des pieds. ${rest}`,
-      'Les quadriceps et les fessiers permettent de se relever et de reprendre appui.'),
-    step('push', 0, 'Pompe inclinée', count,
-      `${push} Approche la poitrine du bord, puis repousse en soufflant, épaules basses.`,
-      coaching('push', `Choisis un mur si besoin. ${rest}`,
-        'Bilan sur les 8 premières au même support qu’en S1. Note hauteur en cm, effort et posture. Repos de 75 à 90 s entre séries.'),
-      pushWhy),
-    step('row', 0, 'Tirage du sac à un bras', each,
-      `${row} Redescends en 2 s sans tourner le buste.`,
-      `Commence léger. ${restSides}`, rowWhy),
-    step('side', sec, 'Gainage latéral', `${timed} par côté`,
-      'Sur le côté, coude sous l’épaule, genoux pliés. Décolle le bassin et aligne épaules, hanches et genoux. Respire sans rouler vers l’avant.',
-      `Écourte de 5 s si le bassin descend. Change de côté. ${timedRest}`,
-      'Les obliques et la hanche limitent la bascule du bassin quand tu te décales en virage.'),
-    step('squeeze', sec, 'Pression sur coussin', timed,
-      `Assis, pieds à plat, serre le coussin entre les genoux à ${n <= 4 ? '3' : '4'}/10 maximum. Respire sans bouger le bassin, puis relâche complètement.`,
-      coaching('squeeze', `Arrête en cas de douleur dans l’aine. ${timedRest}`,
-        `Bilan en série 1. Même coussin, même épaisseur, pieds comme en S1.${testTime} ${timedRest}`),
-      'Les adducteurs dosent le contact avec le réservoir pour éviter de reporter le poids du corps sur les bras.')
-  ]
-  return [
-    step('split', 0, 'Fente statique assistée', each,
-      'Un pied devant, pieds à largeur de bassin, doigts en appui. Fléchis les deux jambes en 2 s. Pousse dans le pied avant et remonte en soufflant.',
-      `Genou avant dans l’axe du pied. ${restSides}`,
-      'Contrôler un appui asymétrique facilite les changements de côté sur la moto.'),
-    step('push', 0, 'Pompe inclinée avec pause', count,
-      `${push} Marque 1 s près du bord sans t’y poser. Repousse en soufflant, épaules basses.`,
-      `Si le dos se creuse, surélève les mains. ${rest}`, pushWhy),
-    step('row', 0, 'Tirage contrôlé', each,
-      `${row} Tiens 1 s en haut, puis redescends en 2 s sans tourner le buste.`,
-      `Allège le sac si la main se crispe. ${restSides}`, rowWhy),
-    step('add', sec, 'Adduction au sol', `${timed} par côté`,
-      'Sur le côté, pose le pied du dessus devant le genou au sol. Lève la jambe basse tendue de 5 à 10 cm en 2 s. Repose-la en 3 s et répète sans élan.',
-      `${sec / 5} répétitions par côté. Arrête si douleur à l’aine. ${restSides}`,
-      'L’intérieur des cuisses travaille en mouvement pour rapprocher la jambe de la moto.'),
-    step('hold', sec, 'Demi-squat incliné', timed,
-      'Fléchis les genoux et recule les hanches. Incline le buste, dos long, mains libres, coudes fléchis et regard horizontal. Redresse-toi avant de trembler.',
-      coaching('hold', `Garde le poids sur les pieds. ${timedRest}`,
-        `Bilan en série 1 à hauteur de S1. Compare les côtés.${testTime} ${timedRest}`),
-      'Les cuisses et le tronc portent le buste pour alléger les mains sur le guidon.')
-  ]
-}
+  const { title, why, movements } = routines[kind]
+  const [reps, hold, extra] = levels[level - 1]
+  const sequence = movements.map((id) => (band && id === 'wallPull' ? 'bandPull' : id))
+  const steps = warmUp(kind, band)
+  const rounds = [sequence, sequence.slice(0, extra)]
+  rounds.forEach((ids, index) => {
+    ids.forEach((id, position) => {
+      if (position) steps.push(recovery(45, id))
+      else if (index) steps.push(recovery(90, id, 'Repos entre les tours'))
+      steps.push(...movement(id, index + 1, reps, hold))
+    })
+  })
 
-function hands(week, type) {
-  if (week.week >= 14) return []
-  const sets = week.week <= 4 ? 1 : 2
-  const cycles = week.week <= 4 || week.test ? 4 : 6
-  const dose = `${sets} × 12 par main`
-  const first = type === 'A'
-    ? step('wrist', 0, 'Extension du poignet', dose,
-      'Pose l’avant-bras sur la table, main hors du bord, paume vers le sol. Lève doucement le dos de la main. Redescends en 2 s.',
-      'Commence à vide. Si facile, utilise une bouteille de 25 cl. Deuxième série seulement si prévue et bien tolérée. Repos de 45 s.',
-      'Les extenseurs participent à la stabilité du poignet pendant le dosage des commandes.')
-    : step('fingers', 0, 'Ouverture des doigts', dose,
-      'Ouvre et écarte les doigts, poignet droit. Marque 1 s puis referme sans serrer le poing.',
-      'Aucun élastique nécessaire. Repos de 45 s.',
-      'Cette ouverture entraîne le relâchement des doigts après une action sur le levier.')
-  const grip = step('grip', 15, 'Prise et relâchement', `${cycles} cycles de 15 s par main`,
-    'Serre une serviette roulée à 3/10 pendant 5 s. Ouvre complètement la main pendant les 10 s restantes. Relance le chrono pour chaque cycle.',
-    'Garde la main souple. Arrête si tension douloureuse de l’avant-bras, perte de force ou engourdissement.',
-    'Alterner prise et relâchement prépare à répéter les gestes du freinage sans se crisper.')
-  return [first, grip]
-}
-
-function circuit(rounds) {
-  const steps = []
-  for (let round = 1; round <= rounds; round++) {
-    const station = (art, title, how, tip, why) => {
-      steps.push(step(art, 60, title, `Tour ${round}/${rounds} · 30 s + 30 s`,
-        how, `Après 30 s, prends 30 s pour changer. ${tip}`, why))
-    }
-    station('lateral', 'Transferts latéraux',
-      'Pieds un peu écartés, déplace le bassin de droite à gauche. Garde le genou dans l’axe du pied.',
-      'Effort maximal de 6 à 7/10. Si le premier tour est dur, passe à 20 s de travail et 40 s de transition.',
-      'Le transfert entraîne les jambes à changer d’appui sans tirer sur le guidon.')
-    station('push', 'Pompes inclinées',
-      'Pose les mains sur le même support que lundi ou plus haut. Descends lentement en gardant le corps aligné. Souffle en repoussant.',
-      'Fais une pause si les épaules montent.',
-      'Les triceps et les pectoraux répètent l’effort de poussée du freinage.')
-    for (const side of ['gauche', 'droit']) {
-      station('row', `Tirage côté ${side}`,
-        'Appuie la main opposée sur un plan fixe. Tire un sac plus léger que lundi, coude près des côtes. Redescends sans tourner le buste.',
-        'Même sac et même rythme des deux côtés. Garde l’épaule basse et les doigts souples.',
-        'Les muscles du dos stabilisent l’épaule pendant les changements de direction.')
-    }
-    station('split', 'Fentes statiques',
-      `Commence pied ${round % 2 ? 'gauche' : 'droit'} devant, doigts sur un support stable. Fléchis les jambes, puis pousse dans le pied avant. Change à 15 s, ou à 10 s en version courte.`,
-      'Arrête avant de perdre l’alignement du genou.',
-      'Chaque jambe apprend à reprendre l’appui avec la même précision malgré la fatigue.')
-    steps.push(step('squeeze', 60, 'Contact des genoux', `Tour ${round}/${rounds} · 30 s + 30 s`,
-      'Assis, serre doucement un coussin entre les genoux 5 s, puis relâche 5 s. Fais 3 cycles, ou 2 en version courte. Respire, épaules basses.',
-      `Relâche pendant les 30 dernières secondes, ou 40 en version courte. ${round < rounds ? 'Le repos entre les tours vient ensuite.' : 'Passe ensuite à la marche calme.'}`,
-      'Les adducteurs alternent contact et relâchement comme lors des changements d’appui.'))
-    if (round < rounds) {
-      steps.push(step('rest', 120, 'Repos entre les tours', `2 min avant le tour ${round + 1}`,
-        'Marche un peu, laisse les épaules se détendre et retrouve une respiration régulière.',
-        round === 2 ? 'Si l’effort dépasse 7/10 ou si le geste se dégrade, saute le dernier tour et termine en marchant.' : 'Si nécessaire, passe à 20 s de travail et 40 s de transition par atelier. Aucun tour à rattraper.',
-        'Récupérer aide à reproduire la même amplitude et à conserver des mains souples.'))
-    }
-  }
-  return steps
-}
-
-export function stepsFor(week, session) {
-  if (session.name === 'Mobilité douce') return mobility()
-  const type = { 'Renfo A': 'A', 'Renfo B': 'B', 'Circuit C': 'C' }[session.name]
-  if (!type) return running(week, session)
-  const steps = prepare(week, type)
-  if (type === 'C') steps.push(...circuit(week.circuit))
-  else steps.push(...trainingAB(week, type), ...hands(week, type))
-  steps.push(step('rest', 120, 'Marche et respiration', '2 min',
-    'Marche doucement et retrouve une respiration calme. Relâche les épaules et ouvre les mains.',
-    'Note le temps réel, l’effort global et toute gêne. Si une douleur ou une faiblesse persiste, demande un avis médical.',
-    'Repérer les zones encore tendues aide à ajuster le prochain entraînement ou roulage.'))
-  return steps
+  // Marche finale de 2 à 3 min pour faire coïncider agenda et minuteur.
+  const elapsed = steps.reduce((sum, step) => sum + step.seconds, 0)
+  const seconds = Math.ceil(elapsed / 60) * 60 + 120
+  const rest = seconds - elapsed - 120
+  steps.push({
+    type: 'cool',
+    title: 'Retour au calme',
+    seconds: 120 + rest,
+    dose: rest ? '2 min ' + rest + ' s' : '2 min',
+    how: 'Relève-toi lentement. Marche de plus en plus doucement en laissant les bras se balancer.',
+    tip: 'Note ton effort sur 10 et les gestes difficiles. Répète le dernier palier confortable si la récupération est incomplète.',
+    why: 'Retrouve une respiration calme et repère les tensions après la séance.'
+  })
+  const volume = extra === 7 ? '2 tours' : extra ? 'répète les ' + extra + ' premiers' : '1 tour'
+  return { title, summary: '7 exercices · ' + volume, seconds, why, advice: guidance(level), steps }
 }

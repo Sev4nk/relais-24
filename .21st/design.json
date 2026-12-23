@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "project": {
+    "name": "relais-24",
+    "productType": "Calendrier sportif",
+    "stack": [
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ]
+  },
+  "sources": {
+    "tokens": [],
+    "components": [],
+    "assets": [
+      "assets"
+    ],
+    "instructions": []
+  },
+  "design": {
+    "colorMode": "light",
+    "colors": {
+      "primary": "#2855eb",
+      "text": "#192235",
+      "run": "#2f67ec",
+      "strength": "#8855d9",
+      "motorcycle": "#d47524"
+    },
+    "typography": {
+      "family": "Manrope"
+    },
+    "spacing": {},
+    "radius": {},
+    "shadows": {},
+    "motion": {},
+    "density": "compact"
+  },
+  "components": {
+    "installed": [],
+    "preferredPrimitives": [],
+    "patterns": []
+  },
+  "constraints": {
+    "must": [],
+    "avoid": []
+  },
+  "decisions": [
+    "Grille mensuelle sur ordinateur, semaine en liste sur mobile.",
+    "Couleurs par discipline et suivi hebdomadaire.",
+    "Consignes dans les fiches et les étapes dépliables. Aucune illustration de synthèse."
+  ],
+  "evidence": [],
+  "generatedAt": "2026-12-23T09:19:44.961Z"
+}
