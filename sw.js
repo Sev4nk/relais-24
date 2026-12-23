@@ -1,8 +1,14 @@
-const CACHE = 'relais24-2027-v2.0'
+const CACHE = 'relais24-2027-v3.0'
 const FILES = [
   './',
   'index.html',
   'app.js',
+  'demos.js',
+  'bodymap.js',
+  'bodymap.css',
+  'team.js',
+  'sharing.js',
+  'social.css',
   'style.css',
   'icons.js',
   'training.js',

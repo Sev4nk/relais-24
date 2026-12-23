@@ -1,4 +1,9 @@
 const paths = {
+  team: '<circle cx="9" cy="8" r="3.5"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2m0-16a3.5 3.5 0 0 1 0 7m2 2.5a5 5 0 0 1 4 5V21"/>',
+  message:
+    '<path d="M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H9l-6 4V7a3 3 0 0 1 3-3Z"/><path d="M8 9h8m-8 4h5"/>',
+  copy: '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V5a2 2 0 0 1 2-2h10v1"/>',
+  share: '<path d="M12 15V3m-4 4 4-4 4 4M6 10H4a1 1 0 0 0-1 1v9h18v-9a1 1 0 0 0-1-1h-2"/>',
   user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 21v-2a6 6 0 0 1 6-6h3a6 6 0 0 1 6 6v2"/>',
   help: '<circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1-1.5 2.1M12 17v.1"/>',
   layers: '<path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/>',

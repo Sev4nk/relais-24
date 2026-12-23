@@ -1,0 +1,126 @@
+.body-map {
+  display: block;
+  min-width: 0;
+  container-type: inline-size;
+  padding: clamp(16px, 1.5vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: white;
+  box-shadow: var(--shadow);
+}
+.bm-heading,
+.body-map button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.bm-heading h2 {
+  font-size: 17px;
+}
+.body-map button {
+  min-height: 40px;
+  padding: 8px 11px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--mid);
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 650;
+}
+.body-map button span {
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.bm-heading button {
+  min-height: 34px;
+  padding: 7px 10px;
+  font-size: 12px;
+}
+.body-map button.bm-hover {
+  color: var(--blue);
+  border-color: color-mix(in srgb, var(--run) 35%, white);
+}
+.body-map button[aria-pressed='true'] {
+  color: var(--blue);
+  border-color: color-mix(in srgb, var(--blue) 26%, white);
+  background: color-mix(in srgb, var(--run) 8%, white);
+}
+.body-map button:is([aria-pressed='true'], .bm-hover) span {
+  color: inherit;
+}
+.bm-figures {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6%;
+  margin: 20px auto;
+  max-width: 386px;
+}
+.bm-figures figure {
+  margin: 0;
+  width: 47%;
+}
+.bm-figures svg {
+  width: 100%;
+  fill: var(--muted);
+  fill: color-mix(in srgb, var(--run) 20%, color-mix(in srgb, var(--muted) 32%, var(--line)));
+  stroke: white;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  touch-action: manipulation;
+}
+.bm-figures .bm-base {
+  fill: var(--bg);
+  stroke: var(--line);
+}
+.bm-figures .bm-neutral {
+  fill: var(--line);
+  fill: color-mix(in srgb, var(--muted) 10%, var(--line));
+}
+.bm-figures g[data-action] {
+  cursor: pointer;
+}
+.bm-figures .bm-hover {
+  fill: var(--run);
+  fill: color-mix(in srgb, var(--run) 75%, white);
+}
+.bm-figures .bm-active {
+  fill: var(--blue);
+}
+.bm-figures figcaption {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--muted);
+  text-align: center;
+}
+.bm-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+@container (max-width: 350px) {
+  .bm-heading h2 {
+    font-size: 15px;
+  }
+  .bm-options {
+    gap: 6px;
+  }
+  .body-map button {
+    font-size: 12px;
+    padding-inline: 8px;
+  }
+  .bm-figures {
+    margin: 14px auto;
+  }
+}
+@container (max-width: 310px) {
+  .body-map button span {
+    display: none;
+  }
+  .bm-options button {
+    min-height: 42px;
+  }
+}

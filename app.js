@@ -3,6 +3,9 @@ import { buildPlan, pace } from './plan.js'
 import { exercises, strengthTarget } from './training.js'
 import { createPlayer } from './player.js'
 import { legacyLogs } from './legacy.js'
+import { bodyMap, zones as muscleZones } from './bodymap.js'
+import { demo, thumbnail } from './demos.js'
+import { createTeam } from './team.js'
 import {
   pad,
   date,
@@ -53,7 +56,8 @@ const navs = {
   calendar: ['calendar', 'Calendrier'],
   plan: ['layers', 'Mon plan'],
   library: ['books', 'Exercices'],
-  history: ['chart', 'Suivi']
+  history: ['chart', 'Suivi'],
+  team: ['team', 'Équipe']
 }
 const main = $('#main'),
   dlg = $('#modal'),
@@ -123,6 +127,7 @@ function save(msg) {
     if (loadError) throw new Error()
     localStorage.setItem(key, JSON.stringify(db))
     if (msg) toast(msg)
+    team.scheduleSync()
   } catch {
     toast('Sauvegarde locale indisponible. Exporte tes données avant de partir.')
   }
@@ -138,7 +143,7 @@ function render() {
       .map(([id, [icon, name]]) =>
         btn(
           'nav',
-          ic(icon, 18) + name,
+          ic(icon, 18) + name + (id === 'team' ? team.badge() : ''),
           id === page ? 'active' : '',
           id,
           id === page ? 'aria-current="page"' : ''
@@ -154,11 +159,12 @@ function render() {
           'Lecture du suivi impossible. Cette session est temporaire. Vérifie le stockage de ton navigateur.',
           'warn'
         )
-      : '') + { calendar, library, plan: planPage, history: historyPage }[page]()
+      : '') + { calendar, library, plan: planPage, history: historyPage, team: team.screen }[page]()
 }
 function navigate(id) {
   close()
   page = id
+  if (page === 'team') team.enter()
   render()
   window.scrollTo(0, 0)
 }
@@ -576,34 +582,55 @@ function instructions(x) {
     .map(([a, b]) => `<div class="instruction"><b>${a}</b><p>${esc(b)}</p></div>`)
     .join('')
 }
+let selectedZone = 'all',
+  lastStep = 0
 function library() {
-  const entries = Object.entries(exercises).sort((a, b) => a[1].title.localeCompare(b[1].title, 'fr'))
+  const zone = muscleZones[selectedZone]
+  const entries = zone.exercises
+    .map((id) => [id, exercises[id]])
+    .sort((a, b) => a[1].title.localeCompare(b[1].title, 'fr'))
   return (
     heading(
       'Exercices',
-      entries.length + ' mouvements · Renforcement débutant',
+      'Sélectionne une zone sur la silhouette ou dans la liste.',
       btn('help', ic('help', 18) + 'Conseils')
     ) +
-    `<div class="search">${ic('search', 19)}<input type="search" id="search" aria-label="Rechercher un mouvement" placeholder="Rechercher un mouvement ou une zone"></div>
-    <div class="library">${entries.map(([key, x]) => btn('exercise', `<span class="badge gym">${ic('gym', 20)}</span><span class="grow"><b>${x.title}</b><small>${x.area}</small></span>${ic('next', 17)}`, 'item', key)).join('')}</div>
-    <p id="no-results" hidden>Aucun mouvement trouvé.</p>
-    ${note('Aucun achat nécessaire. Pour varier le travail du dos, une bande longue de faible résistance suffit. Active-la dans ton profil.')}`
+    `<div class="atlas">${bodyMap(selectedZone)}
+    <div class="catalogue"><div class="catalogue-head"><h2>${zone.label} <span>${entries.length}</span></h2>
+    <div class="search">${ic('search', 17)}<input type="search" id="search" aria-label="Rechercher dans cette zone" placeholder="Rechercher un mouvement"></div></div>
+    <div class="library">${entries.map(([key, x]) => btn('exercise', `${thumbnail(key)}<span class="grow"><b>${x.title}</b><small>${x.area}</small></span>${ic('next', 17)}`, 'item', key)).join('')}</div>
+    <p id="no-results" hidden>Aucun mouvement dans cette zone. ${btn('zone', 'Tout afficher', 'link', 'all')}</p>
+    <small class="credits">Vidéos YouTube · Rehab My Patient, OPEX Fitness et Simon Wallgren</small></div></div>`
   )
 }
-function exercise(key) {
+function exercise(key, stepIndex = null) {
   const x = exercises[key]
   const associated = sessions.filter((s) => s.steps?.some((t) => t.exercise === key))
-  const s = associated.find((s) => !db.logs[s.id] && !skipped(s) && s.day >= today()) || associated[0]
-  const t = s?.steps.find((t) => t.exercise === key)
+  const fromSession = stepIndex !== null
+  const s = fromSession
+    ? byId(activeId)
+    : associated.find((s) => !db.logs[s.id] && !skipped(s) && s.day >= today()) || associated[0]
+  const t = fromSession ? s.steps[stepIndex] : s?.steps.find((t) => t.exercise === key)
+  const count = s?.steps.filter((a) => a.exercise === key && a.title === t.title).length
+  const dose = t
+    ? (count > 1 ? count + ' séries · ' : '') +
+      t.dose +
+      (t.dose === time(t.seconds) ? '' : ' · ' + time(t.seconds)) +
+      (key === 'side' ? ' par côté' : '')
+    : ''
   open(
     'Fiche exercice',
     `<span class="micro">${x.area}</span><h2 class="title">${x.title}</h2>
-    ${t ? note('Séance du ' + short(s.day) + ' · ' + t.dose + (t.dose === time(t.seconds) ? '' : ' · ' + time(t.seconds)) + (key === 'side' ? ' par côté' : '')) : ''}
+    ${demo(key, x.title)}
+    ${t ? note((fromSession ? '' : short(s.day) + ' · ') + dose) : ''}
     ${instructions(x)}<small>Augmente la difficulté uniquement après deux séances confortables, sans douleur ni perte de posture, à volume constant.</small>`,
-    s
-      ? btn('detail', 'Voir la séance ' + ic('arrow', 16), 'btn primary', s.id)
-      : btn('profile', 'Ajuster le matériel', 'btn'),
-    'drawer'
+    fromSession
+      ? btn('backToSession', ic('back', 16) + 'Retour à la séance', 'btn primary')
+      : s
+        ? btn('detail', 'Voir la séance ' + ic('arrow', 16), 'btn primary', s.id)
+        : btn('profile', 'Ajuster le matériel', 'btn'),
+    'drawer',
+    fromSession ? 'backToSession' : ''
   )
 }
 main.addEventListener('input', (e) => {
@@ -651,8 +678,12 @@ function detail(id) {
     <details class="advice"><summary>${ic('info', 17)} Effort et progression ${ic('down', 16)}</summary>
       <p>${s.advice}</p><p>${w.goal}</p>
       ${s.sport === 'gym' ? '<p>La priorité est de contrôler le geste. Après deux séances confortables, augmente un seul paramètre à la fois. Si tu reprends après une pause, redescends de palier.</p>' : ''}</details>
-    <div class="section-title"><h3>Déroulé</h3><span>${s.steps.length} étapes</span></div>
+    ${
+      s.sport === 'gym'
+        ? circuit(s)
+        : `<div class="section-title"><h3>Déroulé</h3><span>${s.steps.length} étapes</span></div>
     <div class="steps">${s.steps.map((t, i) => stepLine(t, i, s.steps)).join('')}</div>`
+    }`
   const foot = skipped(s)
     ? btn('skip', 'Rétablir la séance', 'btn primary')
     : btn(
@@ -660,7 +691,33 @@ function detail(id) {
         ic('check', 17) + (log ? 'Modifier le bilan' : 'Valider la séance'),
         'btn' + (custom(s) ? ' primary' : '')
       ) + (s.steps ? btn('timer', ic('play', 15) + 'Démarrer', 'btn primary') : '')
-  open('Séance', head + status + tools + meta, foot, 'drawer')
+  open('Séance', head + status + tools + team.discussButton(s) + meta, foot, 'drawer')
+}
+function circuit(s) {
+  const group = (kind, label) => {
+    const entries = s.steps.filter((t) => t.type === kind)
+    return `<details class="advice"><summary>${label} · ${time(sum(entries, (t) => t.seconds))}${ic('down', 16)}</summary>${entries.map((t) => `<b>${t.title} · ${time(t.seconds)}</b><p>${t.how}</p>`).join('')}</details>`
+  }
+  const ids = [...new Set(s.steps.filter((t) => t.exercise).map((t) => t.exercise))]
+  const rows = ids
+    .map((key, i) => {
+      const first = s.steps.findIndex((t) => t.exercise === key),
+        t = s.steps[first]
+      const sets = s.steps.filter((a) => a.exercise === key && a.title === t.title).length
+      return btn(
+        'movement',
+        `<span class="mov-play">${ic('play', 13)}</span>
+     <span class="grow"><b>${exercises[key].title}</b><small>${sets > 1 ? sets + ' × ' : ''}${t.dose === time(t.seconds) ? 'Maintien' : t.dose}${key === 'side' ? ' par côté' : ''}</small></span><span>${time(t.seconds)}</span>${ic('next', 16)}`,
+        'item mov',
+        first
+      )
+    })
+    .join('')
+  const pauses = s.steps.filter((t) => t.type === 'rest')
+  return `${group('warm', 'Échauffement')}<div class="section-title"><h3>Circuit</h3><span>Vidéos des gestes</span></div>
+    ${rows}<details class="advice"><summary>Récupération · ${time(sum(pauses, (t) => t.seconds))}${ic('down', 16)}</summary>
+    <p>45 s entre les mouvements.${s.kind === 'B' ? ' 20 s pour changer de côté en gainage latéral.' : ''}${s.steps.some((t) => t.round === 2) ? ' 90 s avant le second tour, uniquement pour les gestes marqués « 2 × ».' : ''}</p></details>
+    ${group('cool', 'Fin de séance')}<small class="credits">${s.steps[0].tip}</small>`
 }
 function stepLine(t, i, steps) {
   const first = t.round && steps.findIndex((x) => x.round === t.round) === i
@@ -717,7 +774,8 @@ function timer() {
         'Étape ' + (index + 1) + ' / ' + s.steps.length + (t.round ? ' · Tour ' + t.round : '')
       $('#movement').textContent = t.title
       $('#dose').textContent = t.dose
-      $('#cue').innerHTML = `<p>${t.how}</p><small>${t.tip}</small>`
+      $('#cue').innerHTML =
+        `<p>${t.how}</p><small>${t.tip}</small>${t.exercise ? btn('coachVideo', ic('play', 13) + 'Voir le geste', 'link', t.exercise) : ''}`
       $('#upnext').textContent = next
         ? 'Ensuite · ' + next.title + ' · ' + time(next.seconds)
         : 'Dernière étape'
@@ -967,7 +1025,7 @@ function account() {
     'Mon profil',
     `<h3>${esc(p.name || 'Profil sportif')}</h3>
     <p>VMA de ${p.vma.toLocaleString('fr-FR')} km/h · ${duration(p.weekly)} de course par semaine</p>
-    ${modify()}<hr><h3>Mes données</h3><p>Profil et bilans restent dans ce navigateur. Exporte une copie personnelle avant de changer d’appareil ou de vider tes données.</p>
+    ${modify()}<hr><h3>Mes données</h3><p>Le carnet reste dans ce navigateur. Si tu actives Équipe, ton calendrier et les durées réalisées sont synchronisés. Une sauvegarde conserve ton carnet, sans ton accès à l’équipe.</p>
     <div class="actions">${btn('export', ic('file', 16) + 'Sauvegarder')}${btn('import', ic('save', 16) + 'Restaurer')}</div>
     <input id="upload" type="file" accept=".json,application/json" hidden>${formError()}<hr>
     <h3>Installation</h3><p>Sur iPhone, ouvre le menu Partager dans Safari, puis « Sur l’écran d’accueil ». Sur Android, utilise « Installer l’application » dans le menu du navigateur.</p>
@@ -1001,7 +1059,7 @@ function account() {
         'Restaurer la sauvegarde',
         'Ce fichier contient ' +
           Object.keys(copy.logs).length +
-          ' bilan(s). Le plan et les bilans de ce navigateur seront remplacés.',
+          ' bilan(s). Le plan et les bilans de ce navigateur seront remplacés. Si le partage est activé, tes partenaires verront le nouveau calendrier.',
         () => {
           db = copy
           p = db.profile
@@ -1072,6 +1130,24 @@ const actions = {
   detail,
   back: () => detail(activeId),
   exercise,
+  movement: (i) => {
+    lastStep = Number(i)
+    exercise(byId(activeId).steps[lastStep].exercise, lastStep)
+  },
+  backToSession: () => {
+    detail(activeId)
+    dlg.querySelector('[data-action=movement][data-value="' + lastStep + '"]')?.focus()
+  },
+  coachVideo: (key) => {
+    player.pause()
+    $('#cue [data-action=coachVideo]').outerHTML = demo(key, exercises[key].title)
+  },
+  zone: (id) => {
+    selectedZone = id
+    render()
+    $('.body-map button[data-value="' + id + '"]')?.focus({ preventScroll: true })
+    if (small.matches) $('.catalogue').scrollIntoView({ block: 'start' })
+  },
   add: (day) => add(day),
   edit: () => add(byId(activeId).day, byId(activeId)),
   level: adaptLevel,
@@ -1119,6 +1195,35 @@ const actions = {
     close()
   }
 }
+const team = createTeam({
+  btn,
+  ic,
+  esc,
+  iconBtn,
+  heading,
+  field,
+  note,
+  panel,
+  open,
+  close,
+  confirmAction,
+  toast,
+  navigate,
+  render,
+  move,
+  getDb: () => db,
+  onScreen: () => page === 'team',
+  shareable: () => !loadError,
+  importPlan: (next) => {
+    db = next
+    p = db.profile
+    filter = 'all'
+    resetCursor()
+    navigate('calendar')
+    save('Plan copié. Tes allures et tes bilans sont conservés.')
+  }
+})
+Object.assign(actions, team.actions)
 document.addEventListener('click', (e) => {
   const button = e.target.closest('button[data-action]')
   if (button) actions[button.dataset.action]?.(button.dataset.value)
@@ -1131,6 +1236,7 @@ window.addEventListener('beforeinstallprompt', (e) => {
   install = e
 })
 render()
+team.init()
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   navigator.serviceWorker.register('./sw.js').catch(() => toast('Mode hors ligne indisponible.'))
 }

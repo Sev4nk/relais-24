@@ -1,0 +1,368 @@
+/* Bibliothèque, vidéos et séances */
+.atlas {
+  display: grid;
+  grid-template-columns: minmax(350px, 37%) 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.atlas .body-map {
+  position: sticky;
+  top: 15px;
+}
+.atlas .catalogue-head {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  gap: 15px;
+}
+.catalogue-head h2 span {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--muted);
+  margin-left: 4px;
+}
+.catalogue-head .search {
+  margin: 0;
+  width: min(55%, 310px);
+}
+.catalogue-head .search input {
+  padding-left: 38px;
+  font-size: 13px;
+}
+.atlas .library {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.atlas .library .item {
+  padding: 10px 12px 10px 10px;
+  gap: 12px;
+}
+.atlas .library .item > b {
+  letter-spacing: -0.02em;
+}
+.thumb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--bg);
+  width: clamp(72px, 6.6vw, 112px);
+  aspect-ratio: 1.55;
+}
+.thumb img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  object-fit: cover;
+}
+.thumb span {
+  position: absolute;
+  bottom: 5px;
+  right: 5px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  background: color-mix(in srgb, var(--ink) 74%, transparent);
+  border-radius: 50%;
+  color: white;
+}
+.credits {
+  font-size: 12px;
+  line-height: 1.55;
+  margin-top: 16px;
+}
+.item.mov {
+  gap: 10px;
+  padding-block: 12px;
+}
+.item.mov > span:nth-child(3) {
+  font-size: 12px;
+  font-weight: 750;
+  color: var(--mid);
+}
+.mov-play {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  background: color-mix(in srgb, var(--blue) 8%, white);
+  color: var(--blue);
+}
+.mov:hover .mov-play {
+  background: var(--blue);
+  color: white;
+}
+.demo {
+  margin-top: 16px;
+}
+.demo iframe {
+  display: block;
+  width: 100%;
+  min-height: 200px;
+  aspect-ratio: 16/9;
+  border: 0;
+  border-radius: 10px;
+  background: var(--bg);
+}
+.demo > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 7px;
+  gap: 10px;
+}
+.demo a,
+.demo > div small {
+  font-size: 12px;
+}
+.demo > p {
+  font-size: 14px;
+  color: var(--ink);
+  font-weight: 620;
+  margin: 15px 0;
+}
+#cue > .link {
+  margin-top: 12px;
+}
+/* Équipe */
+.team-mark {
+  background: color-mix(in srgb, var(--blue) 8%, white);
+  color: var(--blue);
+}
+.team-badge {
+  position: absolute;
+  top: calc(50% - 13px);
+  left: 14px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--blue);
+  border: 1px solid white;
+}
+.team-start {
+  grid-template-columns: 1.28fr 1fr;
+}
+.team-start .panel + .panel {
+  margin-top: 0;
+}
+.team-start .check {
+  align-items: flex-start;
+}
+.team-start .check input {
+  margin-top: 2px;
+}
+.team-guide > p {
+  margin-top: 5px;
+}
+.team-start .actions {
+  flex-wrap: wrap;
+}
+.team-self,
+.peer-head,
+.msg > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.team-self {
+  padding: 16px;
+  border-radius: 10px;
+  background: var(--bg);
+}
+.team-warning {
+  background: color-mix(in srgb, var(--moto) 9%, white);
+  color: color-mix(in srgb, var(--moto) 60%, black);
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+}
+.team-alert {
+  margin-top: 10px;
+}
+.peer-head {
+  margin: 24px 0 16px;
+  flex-wrap: wrap;
+}
+.peer-head h2 {
+  border-left: 1px solid var(--line);
+  padding-left: 14px;
+}
+.peer-head .btn {
+  min-height: 36px;
+}
+.team-self small {
+  font-size: 12px;
+  margin-top: 3px;
+}
+.invite-actions {
+  margin-top: 16px;
+}
+#private-link {
+  margin-bottom: 10px;
+}
+.discuss {
+  font-size: 13px;
+  margin: 6px 0 3px;
+}
+.paste-row {
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+.suggestion {
+  margin: 0 0 15px;
+}
+.suggestion summary {
+  font-size: 13px;
+  color: var(--blue);
+}
+.suggestion form {
+  display: flex;
+  gap: 12px;
+}
+.msg .link {
+  font-size: 13px;
+  margin-top: 8px;
+}
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-block: 22px;
+}
+.msg {
+  align-self: flex-start;
+  border-radius: 12px;
+  background: var(--bg);
+  padding: 11px 15px;
+  max-width: 90%;
+  min-width: 45%;
+}
+.msg.mine {
+  align-self: flex-end;
+  background: color-mix(in srgb, var(--blue) 9%, white);
+}
+.msg p {
+  margin: 4px 0 0;
+  color: var(--ink);
+}
+.msg > div {
+  justify-content: space-between;
+}
+.msg .icon-btn {
+  width: 24px;
+  height: 24px;
+}
+.msg .icon-btn svg {
+  width: 15px;
+  height: 15px;
+}
+.msg small {
+  font-size: 12px;
+}
+#join-team .btn,
+#comment-team .btn {
+  min-height: 44px;
+}
+@media (min-width: 861px) and (max-width: 1160px) {
+  nav {
+    gap: 14px;
+  }
+  nav button {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .topbar {
+    gap: 12px;
+  }
+  .uname {
+    max-width: 75px;
+  }
+  .atlas .library {
+    grid-template-columns: 1fr;
+  }
+  .atlas .catalogue-head {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .catalogue-head .search {
+    width: 100%;
+    max-width: none;
+  }
+  .atlas .body-map {
+    position: static;
+  }
+}
+@media (max-width: 860px) {
+  .team-badge {
+    top: 10px;
+    left: calc(50% + 6px);
+  }
+  .atlas {
+    display: block;
+  }
+  .atlas .body-map {
+    position: static;
+  }
+  .atlas .bm-figures {
+    max-width: 285px;
+    margin-block: 12px;
+  }
+  .atlas .catalogue {
+    padding-top: 24px;
+    scroll-margin-top: 8px;
+  }
+  .team-start .panel + .panel {
+    margin-top: 16px;
+  }
+}
+@media (max-width: 680px) {
+  .atlas .library {
+    grid-template-columns: 1fr;
+  }
+  .atlas .catalogue-head {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .catalogue-head .search {
+    width: 100%;
+    max-width: none;
+  }
+  .catalogue-head .search input {
+    font-size: 16px;
+  }
+  .atlas .thumb {
+    width: 88px;
+  }
+  .atlas .library .item {
+    font-size: 14px;
+  }
+  .peer-head h2 {
+    min-width: 150px;
+  }
+  .team-self {
+    padding: 12px;
+    gap: 8px;
+  }
+  nav button {
+    font-size: 10px;
+  }
+}
+@media (max-width: 350px) {
+  nav button {
+    font-size: 9px;
+  }
+  .atlas .thumb {
+    width: 68px;
+  }
+  .atlas .library .item {
+    gap: 9px;
+  }
+}

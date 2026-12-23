@@ -2,5 +2,5 @@
   "name": "relais-24",
   "type": "module",
   "private": true,
-  "scripts": { "test": "node --test tests/*.test.mjs" }
+  "scripts": { "test": "node --test tests/*.test.mjs server/*.test.mjs" }
 }
