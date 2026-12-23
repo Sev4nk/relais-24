@@ -44,33 +44,19 @@
   letter-spacing: -0.02em;
 }
 .thumb {
-  position: relative;
-  display: grid;
-  place-items: center;
+  display: block;
   flex-shrink: 0;
   overflow: hidden;
   border-radius: 8px;
   background: var(--bg);
   width: clamp(72px, 6.6vw, 112px);
-  aspect-ratio: 1.55;
+  aspect-ratio: 3/2;
 }
 .thumb img {
   width: 100%;
   height: 100%;
-  position: absolute;
-  object-fit: cover;
-}
-.thumb span {
-  position: absolute;
-  bottom: 5px;
-  right: 5px;
-  display: grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  background: color-mix(in srgb, var(--ink) 74%, transparent);
-  border-radius: 50%;
-  color: white;
+  display: block;
+  object-fit: contain;
 }
 .credits {
   font-size: 12px;
@@ -86,47 +72,64 @@
   font-weight: 750;
   color: var(--mid);
 }
-.mov-play {
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  width: 32px;
-  height: 32px;
-  background: color-mix(in srgb, var(--blue) 8%, white);
-  color: var(--blue);
-}
-.mov:hover .mov-play {
-  background: var(--blue);
-  color: white;
+.mov .thumb {
+  width: clamp(52px, 16vw, 72px);
 }
 .demo {
-  margin-top: 16px;
+  margin: 16px 0 12px;
 }
-.demo iframe {
+.demo video,
+.demo img {
   display: block;
   width: 100%;
-  min-height: 200px;
-  aspect-ratio: 16/9;
-  border: 0;
+  aspect-ratio: 3/2;
+  object-fit: contain;
   border-radius: 10px;
   background: var(--bg);
 }
-.demo > div {
+.demo.mirrored :is(video, img) {
+  transform: scaleX(-1);
+}
+.demo figcaption {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-top: 7px;
   gap: 10px;
-}
-.demo a,
-.demo > div small {
+  color: var(--mid);
   font-size: 12px;
+  font-weight: 600;
 }
-.demo > p {
-  font-size: 14px;
-  color: var(--ink);
-  font-weight: 620;
-  margin: 15px 0;
+.demo figcaption span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.demo figcaption span::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--muscle);
+}
+.demo-toggle {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  color: var(--mid);
+  background: white;
+  border-radius: 50%;
+}
+.demo-toggle:hover {
+  color: var(--blue);
+  border-color: currentColor;
+}
+#cue .demo {
+  margin-bottom: 0;
 }
 #cue > .link {
   margin-top: 12px;

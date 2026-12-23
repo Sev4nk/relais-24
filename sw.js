@@ -1,4 +1,7 @@
-const CACHE = 'relais24-2027-v3.0'
+const CACHE = 'relais24-2027-v3.1'
+const MOVEMENTS = 'squat wallPull bandPull push rider bridge slide squeeze shift hinge neck grip side'.split(
+  ' '
+)
 const FILES = [
   './',
   'index.html',
@@ -17,6 +20,7 @@ const FILES = [
   'legacy.js',
   'player.js',
   'app.webmanifest',
+  ...MOVEMENTS.flatMap((name) => ['webp', 'mp4'].map((ext) => `assets/movements/${name}.${ext}`)),
   ...'manrope.woff2 icon.svg icon-192.png icon-512.png maskable.png touch.png'
     .split(' ')
     .map((a) => 'assets/' + a)
@@ -40,6 +44,29 @@ self.addEventListener('activate', (event) =>
     })()
   )
 )
+// Le cache contient le film entier. Safari et Chrome peuvent demander
+// seulement les premiers octets ou reprendre la lecture au milieu du fichier.
+async function videoRange(response, range) {
+  const match = /^bytes=(\d*)-(\d*)$/i.exec(range.trim())
+  if (!match || (!match[1] && !match[2])) return response
+  const video = await response.blob()
+  const size = video.size
+  const start = match[1] ? Number(match[1]) : Math.max(0, size - Number(match[2]))
+  const end = match[1] && match[2] ? Math.min(Number(match[2]), size - 1) : size - 1
+  if (start > end) {
+    return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${size}` } })
+  }
+  return new Response(video.slice(start, end + 1), {
+    status: 206,
+    headers: {
+      'Content-Type': 'video/mp4',
+      'Accept-Ranges': 'bytes',
+      'Content-Length': String(end - start + 1),
+      'Content-Range': `bytes ${start}-${end}/${size}`
+    }
+  })
+}
+
 self.addEventListener('fetch', (event) => {
   const req = event.request
   if (req.method !== 'GET' || !req.url.startsWith(self.registration.scope)) return
@@ -47,5 +74,12 @@ self.addEventListener('fetch', (event) => {
   url.search = ''
   url.hash = ''
   if (!urls.has(url.href)) return
-  event.respondWith(caches.open(CACHE).then(async (cache) => (await cache.match(url.href)) || fetch(req)))
+  event.respondWith(
+    caches.open(CACHE).then(async (cache) => {
+      const stored = await cache.match(url.href)
+      if (!stored) return fetch(req)
+      const range = req.headers.get('Range')
+      return range && url.pathname.endsWith('.mp4') ? videoRange(stored, range) : stored
+    })
+  )
 })

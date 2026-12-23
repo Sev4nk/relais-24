@@ -16,9 +16,9 @@ Le calendrier accepte de 4 à 24 semaines entières, 60 à 240 min de course hab
 
 ## Bibliothèque et démonstrations
 
-Dans **Exercices**, sélectionne une des huit zones sur les vues de face et de dos ou avec les boutons. Les 13 mouvements disposent d’une vidéo. Les démonstrations sont présentées dans le [lecteur officiel de YouTube](https://developers.google.com/youtube/player_parameters) en boucle, avec commandes et lien vers la source. Les vignettes et les vidéos nécessitent une connexion. La lecture automatique sans son dépend du navigateur et des réglages de réduction des animations. Le minuteur et les consignes restent utilisables hors connexion.
+Dans **Exercices**, sélectionne l’une des huit zones sur la silhouette ou dans la liste. Touche un mouvement pour voir sa démonstration en boucle. Depuis le calendrier, ouvre une séance de renforcement et touche le mouvement dans le circuit. Pendant le minuteur, **Voir le geste** met le décompte en pause.
 
-Les repères sous le lecteur indiquent comment adapter le geste. Par exemple, la position de pilotage se tient en légère flexion après la descente du quart de squat. Pour le transfert latéral, alterne les côtés sans maintenir l’étirement. Les liens et les particularités des [13 démonstrations](VIDEOS.md) sont documentés.
+Le rouge indique les principales zones ciblées. Le bouton de pause permet de figer la position. Pour les maintiens, suis la durée indiquée dans la séance. Si ton appareil réduit les animations, utilise le bouton de lecture. Les [13 démonstrations](VIDEOS.md) et leurs vignettes sont hébergées avec l’application et disponibles hors connexion après la première mise en cache complète.
 
 ## Partager avec un partenaire
 
@@ -50,9 +50,9 @@ Sur iPhone, utilise Safari puis **Partager → Sur l’écran d’accueil**. Sur
 
 ## Interface
 
-Le point de départ fonctionnel est le [calendrier public de TrainerPlan](https://trainerplan.co/fr/features/calendario/). Les références de conception consultées sur 21st sont [Event Calendar de Clevision](https://21st.dev/@clevision/components/shadcn-studio-event-calendar-01) pour la grille et les couleurs par activité, [Event Manager de Vaibhav Kumar Singh](https://21st.dev/@vaib215/components/event-manager) pour la navigation et les filtres et [Event Calendar de murad-sinatra](https://21st.dev/@murad-sinatra/components/event-calendar) pour l’accès au détail. L’interface est écrite en JavaScript natif, sans composants React ni illustrations générées.
+Le point de départ fonctionnel est le [calendrier public de TrainerPlan](https://trainerplan.co/fr/features/calendario/). Les références de conception consultées sur 21st sont [Event Calendar de Clevision](https://21st.dev/@clevision/components/shadcn-studio-event-calendar-01) pour la grille et les couleurs par activité, [Event Manager de Vaibhav Kumar Singh](https://21st.dev/@vaib215/components/event-manager) pour la navigation et les filtres et [Event Calendar de murad-sinatra](https://21st.dev/@murad-sinatra/components/event-calendar) pour l’accès au détail. L’interface est écrite en JavaScript natif, sans composants React.
 
-La sélection par zones s’inspire de [MuscleWiki](https://musclewiki.com/fr-fr). Les tracés de [react-native-body-highlighter](https://github.com/HichamELBSI/react-native-body-highlighter) de Hicham Elabbassi sont adaptés sous licence MIT, reproduite dans `bodymap.js`. Aucun film n’est copié sur le serveur.
+La sélection par zones s’inspire de [MuscleWiki](https://musclewiki.com/fr-fr). Les tracés de [react-native-body-highlighter](https://github.com/HichamELBSI/react-native-body-highlighter) de Hicham Elabbassi sont adaptés sous licence MIT, reproduite dans `bodymap.js`. Les animations sont des rendus 3D créés pour Relais 24 à partir du modèle libre [MakeHuman](VIDEOS.md).
 
 ## Développement
 

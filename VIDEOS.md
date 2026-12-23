@@ -1,21 +1,39 @@
-# Démonstrations de Relais 24
+# Démonstrations de renforcement
 
-Vidéos vérifiées en lecture dans Chrome le 23 décembre 2026. La durée du film est indépendante de la dose prescrite et de la durée chronométrée. Chaque lien renvoie au film original.
+Les boucles montrent la version de chaque exercice utilisée dans les circuits. Les aplats rouges représentent les principales zones ciblées de façon schématique. Ils ne mesurent ni l’activation individuelle des muscles ni l’intensité à viser. Pour les exercices statiques, suis les temps de la séance.
 
-La source privilégiée est [Rehab My Patient](https://www.youtube.com/@RehabMyPatient). Certains films ne montrent qu’un côté ou illustrent une variante. La consigne sous le lecteur indique la variante à suivre dans le circuit.
+| Mouvement | Repère à observer | Durée de la boucle |
+| --- | --- | --- |
+| [Squat](assets/movements/squat.mp4) | De profil, le bassin recule. De trois quarts, les genoux suivent les pieds. | 4 s |
+| [Pression des coudes](assets/movements/wallPull.mp4) | Les coudes pressent le mur sans élan. Le rouge s’intensifie pendant la pression. | 4 s |
+| [Écartement à l’élastique](assets/movements/bandPull.mp4) | La bande reste sous la ligne des épaules. Les mains reviennent lentement. | 4 s |
+| [Pompe au mur](assets/movements/push.mp4) | Les mains restent en place, le corps s’incline en bloc. | 4 s |
+| [Position de pilotage](assets/movements/rider.mp4) | Place le bassin en arrière et garde les mains détendues pendant le maintien. | 8 s |
+| [Pont fessier](assets/movements/bridge.mp4) | Le haut du dos reste au sol, la montée s’arrête à l’alignement du buste et des cuisses. | 4 s |
+| [Gainage sur le dos](assets/movements/slide.mp4) | Chaque talon glisse à son tour, bassin stable. | 8 s |
+| [Pression des genoux](assets/movements/squeeze.mp4) | Le vêtement plié se comprime puis reprend sa forme. | 4 s |
+| [Transfert latéral](assets/movements/shift.mp4) | Les deux pieds restent au sol. Repasse par le centre entre les côtés. | 8 s |
+| [Bascule des hanches](assets/movements/hinge.mp4) | Les hanches reculent, la tête suit le buste. | 4 s |
+| [Recul du menton](assets/movements/neck.mp4) | Le déplacement est petit et horizontal. Le rouge situe approximativement les muscles profonds. | 4 s |
+| [Prise et relâchement](assets/movements/grip.mp4) | Les doigts se replient puis s’écartent, les poignets restent droits. | 4 s |
+| [Gainage latéral](assets/movements/side.mp4) | Prends appui sur le coude et les genoux. Le minuteur inverse la vue pour montrer le côté demandé. | 8 s |
 
-| Geste | Film sur YouTube | Durée | Contrôle du mouvement et adaptation |
-|---|---|---|---|
-| squat | [How to do a Squat](https://www.youtube.com/watch?v=d_xB-41ieqw) | 45 s | Flexion sans charge de face puis de profil. |
-| wallPull | [Isometric shoulder extension wall](https://www.youtube.com/watch?v=QBDuvmPFFOU) | 39 s | Coude plié contre le mur. Le film montre un bras. Presser les deux coudes ensemble. |
-| push | [How to do a wall press up](https://www.youtube.com/watch?v=w8in7tdjsaY) | 56 s | Les mains au mur, le corps aligné. Conserver le rythme de la fiche. |
-| bridge | [How to do a lumbar bridge basic](https://www.youtube.com/watch?v=fK_xUE3OKIE) | 36 s | Sur le dos, deux pieds au sol, bassin relevé sans charge. |
-| slide | [Pilates Single leg slide with arm raise](https://www.youtube.com/watch?v=vGCAzFvA8ik) | 53 s | Départ deux genoux pliés. Vers 13 s, le talon glisse et le bras opposé se lève. Dans le plan, laisser les bras au sol et alterner les jambes. |
-| squeeze | [How to tone your thighs](https://www.youtube.com/watch?v=gzg7d4uXM8Y) | 35 s | Sur le dos, jambes pliées. Le pull plié remplace le petit ballon entre les genoux. |
-| neck | [How to do a neck retraction exercise](https://www.youtube.com/watch?v=VYcifC6BFgc) | 42 s | Vue de profil. Garder les yeux à l’horizontale et reculer doucement le menton. |
-| grip | [Hand Therapy, Making a Fist Abduction](https://www.youtube.com/watch?v=VwOnCTk8Y4g) | 34 s | Main seule en gros plan. Refaire en douceur des deux mains. |
-| side | [How to do a Side plank kneeling](https://www.youtube.com/watch?v=UurF0EhHFLg) | 42 s | Appui sur les genoux pliés et l’avant-bras. Inverser le côté pour le deuxième maintien. |
-| rider | [Quarter squat](https://www.youtube.com/watch?v=NpKJwz27-JU) | 40 s | La vidéo montre la flexion légère de profil puis une remontée. Ici, garder la position basse, buste légèrement incliné, jusqu’à la fin du maintien. |
-| shift | [Adductor stretch standing](https://www.youtube.com/watch?v=zic8EezO6pM) | 38 s | Vue de face, pieds fixes et écartés, flexion d’un seul genou. Alterner les côtés sans tenir l’étirement. |
-| hinge | [Bodyweight Hip Hinge Demonstration](https://www.youtube.com/watch?v=e3bJ56AgCss) | 7 s | Simon Wallgren. Profil sur fond clair, sans matériel. Les mains sont sur les hanches, la fiche propose les cuisses. |
-| bandPull | [Band Pull Apart](https://www.youtube.com/watch?v=pASXdGKh-nc) | 12 s | OPEX Fitness. Face sur fond clair, bande libre, écartement horizontal. Aucun point d’ancrage à prévoir. |
+Les repères s’appuient notamment sur les travaux consacrés au [squat](https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/), à [l’écartement avec une bande](https://pubmed.ncbi.nlm.nih.gov/35391860/), aux [adducteurs](https://pubmed.ncbi.nlm.nih.gov/23945760/), à la [rétraction du menton](https://pubmed.ncbi.nlm.nih.gov/10025018/) et au [gainage latéral](https://pubmed.ncbi.nlm.nih.gov/33378740/). Les illustrations et les durées sont propres au programme.
+
+## Sources et rendu
+
+Les mouvements, angles de vue, accessoires et zones colorées sont créés pour Relais 24. Le maillage articulé provient de [MakeHuman, conversion HumanityOS](https://github.com/Shaostoul/Humanity/tree/5530e6ea72/assets/models/characters/makehuman), sous [CC0 1.0](https://raw.githubusercontent.com/Shaostoul/Humanity/5530e6ea72/assets/models/characters/makehuman/SOURCE.md).
+
+Les fichiers publiés sont des MP4 H.264 sans piste audio, en 768 × 512 à 24 images par seconde. Une image WebP par exercice sert de vignette et de pose initiale en mode de réduction des animations. Le navigateur lit uniquement les fichiers du site.
+
+## Régénérer les fichiers
+
+Le générateur local utilise Node 24, Python avec Playwright, Chrome et FFmpeg avec libx264 et libwebp. Il est indépendant du site. Depuis `tools/movements`, lancer les commandes suivantes.
+
+```sh
+npm ci
+node prepare.mjs
+python render.py
+```
+
+Le script de préparation charge les deux fichiers MakeHuman de la révision indiquée et vérifie leur empreinte. Pour modifier un seul exercice, utiliser par exemple `python render.py squat`. Les poses et caméras sont dans `moves.js`, les zones dans `model.frag`. Lors d’un ajout, conserver le même ordre de mouvements dans les deux fichiers et actualiser la légende de `demos.js` ainsi que le cache de `sw.js`.

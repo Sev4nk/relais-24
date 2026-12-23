@@ -4,7 +4,7 @@ import { exercises, strengthTarget } from './training.js'
 import { createPlayer } from './player.js'
 import { legacyLogs } from './legacy.js'
 import { bodyMap, zones as muscleZones } from './bodymap.js'
-import { demo, thumbnail } from './demos.js'
+import { bindDemos, demo, thumbnail } from './demos.js'
 import { createTeam } from './team.js'
 import {
   pad,
@@ -62,6 +62,7 @@ const navs = {
 const main = $('#main'),
   dlg = $('#modal'),
   small = matchMedia('(max-width: 860px)')
+bindDemos(dlg)
 const toast = (text) => {
   const box = $('#toast')
   box.textContent = text
@@ -592,7 +593,7 @@ function library() {
   return (
     heading(
       'Exercices',
-      'Sélectionne une zone sur la silhouette ou dans la liste.',
+      'Sélectionne une zone, puis un exercice pour voir le geste.',
       btn('help', ic('help', 18) + 'Conseils')
     ) +
     `<div class="atlas">${bodyMap(selectedZone)}
@@ -600,7 +601,7 @@ function library() {
     <div class="search">${ic('search', 17)}<input type="search" id="search" aria-label="Rechercher dans cette zone" placeholder="Rechercher un mouvement"></div></div>
     <div class="library">${entries.map(([key, x]) => btn('exercise', `${thumbnail(key)}<span class="grow"><b>${x.title}</b><small>${x.area}</small></span>${ic('next', 17)}`, 'item', key)).join('')}</div>
     <p id="no-results" hidden>Aucun mouvement dans cette zone. ${btn('zone', 'Tout afficher', 'link', 'all')}</p>
-    <small class="credits">Vidéos YouTube · Rehab My Patient, OPEX Fitness et Simon Wallgren</small></div></div>`
+    </div></div>`
   )
 }
 function exercise(key, stepIndex = null) {
@@ -614,6 +615,7 @@ function exercise(key, stepIndex = null) {
   const count = s?.steps.filter((a) => a.exercise === key && a.title === t.title).length
   const dose = t
     ? (count > 1 ? count + ' séries · ' : '') +
+      (key === 'side' || key === 'rider' ? 'Maintenir ' : '') +
       t.dose +
       (t.dose === time(t.seconds) ? '' : ' · ' + time(t.seconds)) +
       (key === 'side' ? ' par côté' : '')
@@ -706,7 +708,7 @@ function circuit(s) {
       const sets = s.steps.filter((a) => a.exercise === key && a.title === t.title).length
       return btn(
         'movement',
-        `<span class="mov-play">${ic('play', 13)}</span>
+        `${thumbnail(key)}
      <span class="grow"><b>${exercises[key].title}</b><small>${sets > 1 ? sets + ' × ' : ''}${t.dose === time(t.seconds) ? 'Maintien' : t.dose}${key === 'side' ? ' par côté' : ''}</small></span><span>${time(t.seconds)}</span>${ic('next', 16)}`,
         'item mov',
         first
@@ -714,7 +716,7 @@ function circuit(s) {
     })
     .join('')
   const pauses = s.steps.filter((t) => t.type === 'rest')
-  return `${group('warm', 'Échauffement')}<div class="section-title"><h3>Circuit</h3><span>Vidéos des gestes</span></div>
+  return `${group('warm', 'Échauffement')}<div class="section-title"><h3>Circuit</h3><span>${ids.length} exercices</span></div>
     ${rows}<details class="advice"><summary>Récupération · ${time(sum(pauses, (t) => t.seconds))}${ic('down', 16)}</summary>
     <p>45 s entre les mouvements.${s.kind === 'B' ? ' 20 s pour changer de côté en gainage latéral.' : ''}${s.steps.some((t) => t.round === 2) ? ' 90 s avant le second tour, uniquement pour les gestes marqués « 2 × ».' : ''}</p></details>
     ${group('cool', 'Fin de séance')}<small class="credits">${s.steps[0].tip}</small>`
@@ -1140,7 +1142,10 @@ const actions = {
   },
   coachVideo: (key) => {
     player.pause()
-    $('#cue [data-action=coachVideo]').outerHTML = demo(key, exercises[key].title)
+    const step = byId(activeId).steps[player.snapshot().index]
+    if (step.exercise !== key) return
+    $('#cue [data-action=coachVideo]').outerHTML = demo(key, step.title, undefined, step.side)
+    $('#cue .demo-toggle')?.focus()
   },
   zone: (id) => {
     selectedZone = id

@@ -221,7 +221,7 @@ function movement(id, round, reps, hold) {
   if (id === 'side') {
     const side = { ...step, dose: hold + ' s', seconds: hold }
     return [
-      { ...side, title: step.title + ' · gauche', how: 'En appui sur le coude gauche. ' + step.how },
+      { ...side, side: 'left', title: step.title + ' · gauche', how: 'En appui sur le coude gauche. ' + step.how },
       {
         type: 'rest',
         title: 'Changement de côté',
@@ -231,7 +231,7 @@ function movement(id, round, reps, hold) {
         tip: 'Aligne le coude sous l’épaule avant de repartir.',
         why: 'Travaille les deux côtés avec la même qualité.'
       },
-      { ...side, title: step.title + ' · droit', how: 'En appui sur le coude droit. ' + step.how }
+      { ...side, side: 'right', title: step.title + ' · droit', how: 'En appui sur le coude droit. ' + step.how }
     ]
   }
   if (id === 'rider') return [{ ...step, dose: hold + ' s', seconds: hold }]

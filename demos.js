@@ -1,63 +1,70 @@
 import { icon as ic } from './icons.js'
 
-// Lecteurs officiels. Les repères précisent les adaptations par rapport au film.
-export const videos = {
-  squat: ['d_xB-41ieqw', 'Commence par une petite flexion. Reste sur tes talons sans décoller les orteils.'],
-  wallPull: ['QBDuvmPFFOU', 'Le film montre un côté. Dans le circuit, presse les deux coudes en même temps.'],
-  bandPull: [
-    'pASXdGKh-nc',
-    'Prends une bande légère. Garde les mains à hauteur de poitrine et le retour lent.',
-    'OPEX Fitness'
-  ],
-  push: ['w8in7tdjsaY', 'Le corps reste aligné pendant toute la flexion.'],
-  rider: [
-    'NpKJwz27-JU',
-    'Repère la légère flexion du quart de squat. Pour le pilotage, tiens cette position, buste un peu incliné et mains relâchées.'
-  ],
-  bridge: ['fK_xUE3OKIE', 'Monte le bassin sans cambrer ni prendre appui sur la nuque.'],
-  slide: [
-    'vGCAzFvA8ik',
-    'Observe le talon qui glisse. Pour cette version débutant, laisse les deux bras au sol et alterne les jambes.',
-    null,
-    10
-  ],
-  squeeze: ['gzg7d4uXM8Y', 'Un pull plié remplace le ballon entre tes genoux. Serre doucement.'],
-  shift: [
-    'zic8EezO6pM',
-    'Observe le déplacement du bassin. Dans le circuit, reviens au centre et alterne les côtés sans tenir l’étirement.'
-  ],
-  hinge: [
-    'e3bJ56AgCss',
-    'Recule les hanches en gardant la nuque dans le prolongement du dos.',
-    'Simon Wallgren'
-  ],
-  neck: ['VYcifC6BFgc', 'Recule le menton très doucement sans baisser le regard.'],
-  grip: ['VwOnCTk8Y4g', 'Le film montre une main. Ouvre et ferme les deux ensemble sans serrer fort.'],
-  side: ['UurF0EhHFLg', 'Garde les genoux pliés. Change de côté seulement après la pause.']
+const motion = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')
+const asset = (key) => `./assets/movements/${key}`
+const playLabel = 'Lire la démonstration'
+const pauseLabel = 'Mettre la démonstration en pause'
+const targets = {
+  squat: 'Quadriceps et fessiers',
+  wallPull: 'Dorsaux et arrière des épaules',
+  bandPull: 'Trapèzes et arrière des épaules',
+  push: 'Pectoraux et triceps',
+  rider: 'Quadriceps, fessiers et abdominaux',
+  bridge: 'Fessiers et ischio-jambiers',
+  slide: 'Abdominaux et obliques',
+  squeeze: 'Adducteurs',
+  shift: 'Quadriceps, fessiers et adducteurs',
+  hinge: 'Fessiers, ischio-jambiers et lombaires',
+  neck: 'Muscles profonds du cou',
+  grip: 'Fléchisseurs et extenseurs des doigts',
+  side: 'Obliques et moyen fessier'
 }
+
 export function thumbnail(key) {
-  const [id] = videos[key]
-  return `<span class="thumb"><img loading="lazy" referrerpolicy="no-referrer" src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" width="96" height="62"><span>${ic('play', 11)}</span></span>`
+  return `<span class="thumb"><img src="${asset(key)}.webp" alt="" width="96" height="64"></span>`
 }
-export function demo(key, title) {
-  const [id, cue, source, start = 0] = videos[key]
-  const auto = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1
-  const url =
-    'https://www.youtube-nocookie.com/embed/' +
-    id +
-    '?playsinline=1&hl=fr&cc_lang_pref=fr&rel=0&loop=1&playlist=' +
-    id +
-    '&mute=1&autoplay=' +
-    auto +
-    '&start=' +
-    start
-  return `<div class="demo">
-    ${
-      navigator.onLine
-        ? `<iframe title="Démonstration · ${title}" src="${url}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
-        : '<small>La vidéo nécessite une connexion. Les consignes restent disponibles ci-dessous.</small>'
+
+export function demo(key, title, reduced = motion?.matches, side) {
+  const path = asset(key)
+  const mirror = key === 'side' && side === 'left'
+  return `<figure class="demo${mirror ? ' mirrored' : ''}">
+    <video src="${path}.mp4" poster="${path}.webp" aria-label="Démonstration · ${title}"
+      muted loop playsinline disablepictureinpicture disableremoteplayback ${reduced ? 'preload="none"' : 'autoplay'}></video>
+    <figcaption>
+      <span>${targets[key]}</span>
+      <button type="button" class="demo-toggle" aria-label="${playLabel}" title="${playLabel}">${ic('play', 14)}</button>
+    </figcaption>
+  </figure>`
+}
+
+// Les événements du média reflètent aussi une pause automatique du navigateur.
+export function bindDemos(dialog) {
+  function sync(e) {
+    const video = e.target
+    if (!video.matches('.demo video')) return
+    const button = video.closest('.demo').querySelector('.demo-toggle')
+    if (video.error) {
+      const pose = new Image()
+      pose.alt = video.getAttribute('aria-label')
+      pose.src = video.poster
+      video.replaceWith(pose)
+      button.remove()
+      return
     }
-    <div><small>${source || 'Rehab My Patient'}</small><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=${id}&t=${start}s">Ouvrir sur YouTube</a></div>
-    <p>${cue}</p>
-  </div>`
+    const label = video.paused ? playLabel : pauseLabel
+    button.title = label
+    button.setAttribute('aria-label', label)
+    button.innerHTML = ic(video.paused ? 'play' : 'pause', 14)
+  }
+  for (const event of ['play', 'pause', 'error']) dialog.addEventListener(event, sync, true)
+  dialog.addEventListener('click', (e) => {
+    const button = e.target.closest('.demo-toggle')
+    if (!button) return
+    const video = button.closest('.demo').querySelector('video')
+    if (video.paused) video.play().catch(() => video.pause())
+    else video.pause()
+  })
+  motion?.addEventListener('change', (e) => {
+    if (e.matches) dialog.querySelector('.demo video')?.pause()
+  })
 }

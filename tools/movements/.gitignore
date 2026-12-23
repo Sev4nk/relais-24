@@ -1,0 +1,5 @@
+node_modules/
+body.json
+*.gltf
+*.bin
+__pycache__/

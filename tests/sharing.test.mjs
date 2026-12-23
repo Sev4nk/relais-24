@@ -1,14 +1,15 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { runInNewContext } from 'node:vm'
 import { fresh, schedule, shift, restore } from '../model.js'
 import { copySchedule, sharedPlan } from '../sharing.js'
-import { videos } from '../demos.js'
+import { demo, thumbnail } from '../demos.js'
 import { zones } from '../bodymap.js'
 import { exercises } from '../training.js'
 
 test('Une démonstration et au moins une zone pour chaque mouvement', () => {
   const keys = Object.keys(exercises).sort()
-  assert.deepEqual(Object.keys(videos).sort(), keys)
   assert.deepEqual(
     [
       ...new Set(
@@ -19,11 +20,86 @@ test('Une démonstration et au moins une zone pour chaque mouvement', () => {
     ].sort(),
     keys
   )
-  for (const [id, cue] of Object.values(videos)) {
-    assert.match(id, /^[a-zA-Z0-9_-]{11}$/)
-    assert.ok(cue.length > 0)
+  for (const id of keys) {
+    const video = demo(id, exercises[id].title, false)
+    const still = demo(id, exercises[id].title, true)
+    const base = `./assets/movements/${id}`
+    const clip = readFileSync(new URL('.' + base + '.mp4', import.meta.url))
+    const poster = readFileSync(new URL('.' + base + '.webp', import.meta.url))
+    assert.equal(clip.toString('ascii', 4, 8), 'ftyp')
+    assert.equal(poster.toString('ascii', 8, 12), 'WEBP')
+    assert.doesNotMatch(video, /undefined/)
+    assert.ok(video.includes(`src="${base}.mp4"`))
+    assert.ok(still.includes(`poster="${base}.webp"`))
+    assert.ok(thumbnail(id).includes(`src="${base}.webp"`))
+    assert.match(video, /muted loop playsinline.*autoplay/)
+    assert.match(video, /class="demo-toggle" aria-label=/)
+    assert.match(still, /preload="none"/)
+    assert.doesNotMatch(still, /autoplay/)
+    assert.doesNotMatch(video, /iframe|controls|https?:/)
   }
-  assert.equal(new Set(Object.values(videos).map((x) => x[0])).size, keys.length)
+})
+
+test('Le gainage latéral du minuteur suit le côté demandé', () => {
+  assert.match(demo('side', 'Gauche', false, 'left'), /class="demo mirrored"/)
+  assert.doesNotMatch(demo('side', 'Droit', false, 'right'), /mirrored/)
+})
+
+test('Le navigateur peut lire des extraits de chaque démonstration hors ligne', async () => {
+  const scope = 'https://example.org/relais-24/'
+  const events = {}
+  const files = new Set()
+  const self = {
+    registration: { scope },
+    addEventListener: (name, handler) => {
+      events[name] = handler
+    },
+    skipWaiting: async () => {}
+  }
+  const cache = {
+    addAll: async (requests) => requests.forEach((req) => files.add(req.url)),
+    match: async (url) => (files.has(url) ? new Response('123456') : undefined)
+  }
+  runInNewContext(readFileSync(new URL('../sw.js', import.meta.url), 'utf8'), {
+    self,
+    URL,
+    Request,
+    Response,
+    caches: { open: async () => cache }
+  })
+  let ready
+  events.install({
+    waitUntil: (promise) => {
+      ready = promise
+    }
+  })
+  await ready
+  for (const key of Object.keys(exercises)) {
+    const base = scope + 'assets/movements/' + key
+    assert.ok(files.has(base + '.webp'))
+    assert.ok(files.has(base + '.mp4'))
+  }
+  for (const [range, status, value, contentRange] of [
+    ['bytes=0-1', 206, '12', 'bytes 0-1/6'],
+    ['bytes=3-', 206, '456', 'bytes 3-5/6'],
+    ['bytes=-2', 206, '56', 'bytes 4-5/6'],
+    ['bytes=4-9', 206, '56', 'bytes 4-5/6'],
+    ['bytes=6-', 416, '', 'bytes */6'],
+    ['bytes=4-1', 416, '', 'bytes */6']
+  ]) {
+    const request = new Request(scope + 'assets/movements/squat.mp4', { headers: { Range: range } })
+    let response
+    events.fetch({
+      request,
+      respondWith: (promise) => {
+        response = promise
+      }
+    })
+    const actual = await response
+    assert.equal(actual.status, status)
+    assert.equal(actual.headers.get('Content-Range'), contentRange)
+    assert.equal(await actual.text(), value)
+  }
 })
 
 test('Un partage filtre notes, effort, équipement et informations privées', () => {
